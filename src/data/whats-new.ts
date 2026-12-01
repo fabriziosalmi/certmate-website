@@ -39,6 +39,23 @@ export interface UpdateCard {
 
 export const updates: UpdateCard[] = [
   {
+    badge: 'security',
+    badgeLabel: 'v2.59.0 - v2.60.1',
+    icon: 'fa6-solid:shield-halved',
+    title: 'v2.59.0-2.60.1 - a security release for API keys restricted to domains, acme-dns issues and renews again, and a health port that answers whatever the load',
+    description:
+      'Upgrade to v2.60.1 if you use API keys restricted to domains. A name in a request could be written as a URL: CertMate checked the name as it was written and issued for its host, so such a key could get a certificate for a name outside its domains, a wildcard included with DNS-01 (GHSA-rgmr-28xv-x42h). Names are now normalised before any check reads them, and an order on the ACME server for a name with a line break in it is refused. Up to v2.48.1 the key could also download the private key of that certificate; from v2.48.2 the download is refused. v2.59.0 makes acme-dns issue and renew again, after it failed from v2.51.1 to v2.58.0. It records client certificates and every download in Activity, keeps a failed renewal on its certificate instead of listing it as a second one, shows the saved state of every setting and the last check of every account, and reworks the interface for phones and screen readers. v2.60.0 lets overlapping certificate listings share one read, answers /health on a port of its own while every request thread is busy, keeps the single-label and IP names of an imported certificate, takes the CA account a reissue is given, and lets one email address belong to one user only. v2.60.1 makes the health port answer whatever its other clients do, and its image carries the libzstd1 that fixes CVE-2026-124851.',
+    date: 'December 2026',
+    released: '2026-12-01',
+    beforeUpgrading: [
+      'Until you upgrade to v2.60.1, revoke the operator keys that have allowed domains. Then look for certificates that cover a name outside a key\'s domains.',
+      'From v2.60.0 an email address belongs to one user: SSO does not link or create a user for an address another user holds.',
+      'From v2.60.0 the container also listens on port 8001 for /health, inside the container only. A healthcheck of your own that asks :8000/health keeps working.',
+      'The API contract is 2.79: 2.75 with v2.59.0, 2.79 with v2.60.0, and unchanged in v2.60.1.',
+    ],
+    href: releaseTag('v2.60.1'),
+  },
+  {
     badge: 'feature',
     badgeLabel: 'v2.56.0 - v2.58.0',
     icon: 'fa6-solid:key',
