@@ -39,6 +39,21 @@ export interface UpdateCard {
 
 export const updates: UpdateCard[] = [
   {
+    badge: 'feature',
+    badgeLabel: 'v2.61.0',
+    icon: 'fa6-solid:file-signature',
+    title: 'v2.61.0 - CertMate\'s own CAs can sign with ML-DSA, and the readiness report calls a certificate quantum-safe only when its key and its signature both are',
+    description:
+      'Post-quantum signatures (ML-DSA, FIPS 204) for the two CAs CertMate runs itself, the client certificate CA and the ACME server, for private PKI: mutual TLS between your own services, and devices you control. Publicly trusted certificates do not change: no public CA issues ML-DSA today, and with no key type chosen a certificate still gets certbot\'s default, ECDSA P-256. The client CA can be created with an ML-DSA-44, ML-DSA-65 or ML-DSA-87 root, which signs its certificates and its CRL, and a client certificate can carry an ML-DSA key brought by a CSR; CertMate does not generate ML-DSA keys yet. The ACME server\'s root can be ML-DSA, or ECDSA P-256 or P-384, and it accepts an ML-DSA key in a CSR under any root: measured, certbot 5.8.0 gets such a certificate, lego 5.5.2 cannot read it, and acme.sh 3.1.5 refuses the CSR. The readiness report names ML-DSA, and calls a certificate quantum-safe only when its key and the signature on it both are. Whatever verifies these certificates has to know ML-DSA: OpenSSL 3.5 or later does, browsers do not.',
+    date: 'December 2026',
+    released: '2026-12-05',
+    beforeUpgrading: [
+      'A CA that exists keeps its key: CERTMATE_CLIENT_CA_KEY_ALGORITHM and CERTMATE_ACME_CA_KEY_ALGORITHM are read when a CA is created, and the ACME server\'s root cannot be replaced yet. A value outside the accepted list stops the instance at start and names the variable.',
+      'The API contract is 2.82, from 2.79.',
+    ],
+    href: releaseTag('v2.61.0'),
+  },
+  {
     badge: 'security',
     badgeLabel: 'v2.59.0 - v2.60.1',
     icon: 'fa6-solid:shield-halved',
