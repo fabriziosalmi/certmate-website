@@ -1,7 +1,7 @@
 ---
 title: "NET::ERR_CERT_COMMON_NAME_INVALID"
 errorCode: "NET::ERR_CERT_COMMON_NAME_INVALID"
-description: "Risolvi NET::ERR_CERT_COMMON_NAME_INVALID — il certificato SSL non copre l'hostname visitato. Cause, controllo dei SAN e soluzioni."
+description: "Risolvi NET::ERR_CERT_COMMON_NAME_INVALID: il certificato SSL non copre l'hostname visitato. Cause, controllo dei SAN e soluzioni."
 summary: "Il certificato è attendibile e in corso di validità, ma non elenca l'hostname richiesto dal browser tra i suoi Subject Alternative Name."
 browsers: ["Chrome", "Edge", "Brave", "Chromium"]
 order: 3
@@ -14,18 +14,18 @@ tools: ["hostname-validator", "certificate-decoder"]
 I browser moderni ignorano il vecchio campo Common Name (CN) e validano
 l'hostname solo rispetto alla lista **Subject Alternative Name (SAN)** del
 certificato. Se visiti `www.example.com` ma il certificato copre solo
-`example.com`, ottieni questo errore — per il resto il certificato è valido.
+`example.com`, ottieni questo errore; per il resto il certificato è valido.
 
 ## Cause comuni
 
-- **Variante `www` (o apex) mancante** — il certificato copre `example.com` ma
+- **Variante `www` (o apex) mancante**: il certificato copre `example.com` ma
   non `www.example.com`, o viceversa.
-- **Lacuna del wildcard** — un wildcard `*.example.com` **non** copre l'apex
+- **Lacuna del wildcard**: un wildcard `*.example.com` **non** copre l'apex
   `example.com`, né un sottodominio annidato `a.b.example.com`.
-- **Vhost / certificato di default errato** — il server è ricaduto su un
+- **Vhost / certificato di default errato**: il server è ricaduto su un
   certificato di default di un altro sito (spesso una configurazione SNI/vhost
   sbagliata).
-- **Accesso tramite IP** — il certificato non ha un SAN di tipo IP.
+- **Accesso tramite IP**: il certificato non ha un SAN di tipo IP.
 
 ## Come risolverlo
 
@@ -38,7 +38,7 @@ echo | openssl s_client -connect example.com:443 -servername www.example.com 2>/
 
 Confronta le voci `DNS:` stampate con l'hostname che hai digitato.
 
-**2. Ri-emetti il certificato con tutti gli hostname che servi** come SAN — ad
+**2. Ri-emetti il certificato con tutti gli hostname che servi** come SAN, ad
 esempio sia `example.com` sia `www.example.com`. Con certbot:
 
 ```bash
@@ -50,7 +50,7 @@ certbot certonly -d example.com -d www.example.com
 
 ## Evitare che si ripresenti
 
-La causa tipica è la deriva degli hostname — un nuovo sottodominio che nessuno
+La causa tipica è la deriva degli hostname: un nuovo sottodominio che nessuno
 ha aggiunto alla lista dei SAN. CertMate gestisce l'intero insieme di SAN per
 certificato (wildcard inclusi via DNS-01), e modificare quell'insieme
 ri-emette il certificato nello stesso passaggio, così il certificato servito corrisponde sempre a
@@ -58,5 +58,5 @@ ciò che pubblichi.
 
 ## Errori correlati
 
-- `SSL_ERROR_BAD_CERT_DOMAIN` — l'equivalente in Firefox di questo errore.
-- `NET::ERR_CERT_AUTHORITY_INVALID` — problema di fiducia/catena.
+- `SSL_ERROR_BAD_CERT_DOMAIN`: l'equivalente in Firefox di questo errore.
+- `NET::ERR_CERT_AUTHORITY_INVALID`: problema di fiducia/catena.

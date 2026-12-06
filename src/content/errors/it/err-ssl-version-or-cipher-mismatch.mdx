@@ -1,8 +1,8 @@
 ---
 title: "ERR_SSL_VERSION_OR_CIPHER_MISMATCH"
 errorCode: "ERR_SSL_VERSION_OR_CIPHER_MISMATCH"
-description: "Risolvi ERR_SSL_VERSION_OR_CIPHER_MISMATCH — browser e server non condividono alcuna versione TLS o cipher suite. Cause e configurazione TLS moderna."
-summary: "Browser e server non hanno alcuna versione TLS o cipher suite in comune, quindi l'handshake non può procedere — tipicamente una configurazione server obsoleta o un protocollo deprecato."
+description: "Risolvi ERR_SSL_VERSION_OR_CIPHER_MISMATCH: browser e server non condividono alcuna versione TLS o cipher suite. Cause e configurazione TLS moderna."
+summary: "Browser e server non hanno alcuna versione TLS o cipher suite in comune, quindi l'handshake non può procedere: tipicamente una configurazione server obsoleta o un protocollo deprecato."
 browsers: ["Chrome", "Edge", "Brave", "Chromium"]
 order: 6
 updated: "2026-09-24"
@@ -18,7 +18,7 @@ provoca subito.
 
 ## Cause comuni
 
-- **Il server offre solo TLS 1.0/1.1** — entrambi disabilitati nei browser attuali.
+- **Il server offre solo TLS 1.0/1.1**: entrambi disabilitati nei browser attuali.
 - **Solo cipher deprecati/deboli** (es. RC4, 3DES, cipher export).
 - **Algoritmo della chiave/certificato rifiutato dal client** (es. certificati
   firmati SHA-1).
@@ -61,5 +61,5 @@ accettano più.
 
 ## Errori correlati
 
-- `ERR_SSL_PROTOCOL_ERROR` — l'errore più generale di fallimento handshake.
-- `SSL_ERROR_NO_CYPHER_OVERLAP` — l'equivalente in Firefox.
+- `ERR_SSL_PROTOCOL_ERROR`: l'errore più generale di fallimento handshake.
+- `SSL_ERROR_NO_CYPHER_OVERLAP`: l'equivalente in Firefox.

@@ -16,7 +16,7 @@ const table = compareTable(PAGE_VIEW, 'en');
   <h1>CertMate vs cert-manager, Caddy, Traefik &amp; certbot</h1>
   <p class="lead">
     These tools all "do TLS", but they solve different problems. Here's an
-    honest take on where each one fits — and where CertMate is (and isn't) the
+    honest take on where each one fits, and where CertMate is (and isn't) the
     right choice.
   </p>
 
@@ -51,7 +51,7 @@ const table = compareTable(PAGE_VIEW, 'en');
     cert-manager is the de-facto standard for in-cluster certificate automation.
     If every workload that needs a certificate is a Kubernetes <code>Ingress</code>
     or <code>Gateway</code>, cert-manager is hard to beat. It is, by design,
-    Kubernetes-only — it doesn't help with the VM running your load balancer, the
+    Kubernetes-only: it doesn't help with the VM running your load balancer, the
     bare-metal mail server, or the appliance that just needs a PEM file dropped on
     disk.
   </p>
@@ -59,7 +59,7 @@ const table = compareTable(PAGE_VIEW, 'en');
   <h3>Use Caddy or Traefik if they <em>are</em> your edge</h3>
   <p>
     Caddy and Traefik get automatic HTTPS effectively for free for the traffic
-    they terminate. That's excellent — if Caddy or Traefik is the server in front
+    they terminate. That's excellent, if Caddy or Traefik is the server in front
     of your app. They're not built to be a central place to issue, track and push
     certificates to <em>other</em> systems you don't proxy.
   </p>
@@ -68,7 +68,7 @@ const table = compareTable(PAGE_VIEW, 'en');
   <p>
     certbot is the reference ACME client and perfect for one or a few hosts driven
     from cron. As the host count grows, you end up writing the orchestration,
-    inventory, access control and deployment glue yourself — which is exactly the
+    inventory, access control and deployment glue yourself, which is exactly the
     layer the tools above (and CertMate) provide.
   </p>
 
@@ -76,8 +76,8 @@ const table = compareTable(PAGE_VIEW, 'en');
   <p>
     CertMate is a <strong>standalone certificate manager with a web UI and a REST
     API</strong>. It's the right fit when you need to issue, renew and
-    <em>deploy</em> certificates across many hosts, providers and CAs — inside or
-    alongside Kubernetes, on VMs, bare metal or appliances — with role-based access
+    <em>deploy</em> certificates across many hosts, providers and CAs (inside or
+    alongside Kubernetes, on VMs, bare metal or appliances), with role-based access
     and an API your automation can call. It speaks {PROVIDER_COUNT} DNS providers,
     multiple CAs (Let's Encrypt, ZeroSSL, Google Trust Services, DigiCert, SSL.com,
     Sectigo, Actalis, and a built-in private CA), and ships deploy hooks so a renewed certificate is
@@ -87,7 +87,7 @@ const table = compareTable(PAGE_VIEW, 'en');
     It is <strong>not</strong> a Kubernetes-native controller (use cert-manager
     in-cluster), and it doesn't replace your web server's built-in HTTPS if Caddy
     or Traefik already covers everything you run. Many teams use CertMate
-    <em>alongside</em> those — as the central, audited control plane for the certs
+    <em>alongside</em> those, as the central, audited control plane for the certs
     that live outside the cluster.
   </p>
 </DocLayout>

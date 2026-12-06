@@ -15,7 +15,7 @@ import Handshake from '~/components/Handshake.astro';
 Node.js raises an `Error` whose `code` is `UNABLE_TO_VERIFY_LEAF_SIGNATURE` and
 whose message is OpenSSL's text for that condition, *"unable to verify the
 first certificate"*. Node.js 24 and later append a hint: *"; if the root CA is
-installed locally, try running Node.js with --use-system-ca"*.
+installed locally, try running Node.js with `--use-system-ca`"*.
 
 The name is precise. OpenSSL tried to build a chain upwards from the server's
 certificate and could not take a single step: the chain it ended up with is

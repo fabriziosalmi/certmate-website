@@ -119,7 +119,7 @@ cp .env.example .env</code></pre>
             <p>Modifica il file <code>.env</code> con le tue credenziali:</p>
             <pre><code># Recommended for any network-exposed deployment: API Security.
 # Auto-generated if unset, but an un-onboarded instance is UNAUTHENTICATED
-# until you create the first admin — set this (or bind to localhost) before
+# until you create the first admin; set this (or bind to localhost) before
 # exposing CertMate. When set, the first-run screen asks you to paste this
 # same token once to authorize creating the initial admin.
 API_BEARER_TOKEN=your_super_secure_api_token_here_change_this
@@ -359,9 +359,9 @@ sudo chmod 600 /etc/certmate/certmate.env</code></pre>
             <h2>Opzioni di autenticazione</h2>
             <p>CertMate offre tre modalità di autenticazione; coesistono e si configurano in modo indipendente.</p>
             <ul>
-                <li><strong>Utenti locali</strong> &mdash; la schermata del primo avvio crea l'admin iniziale. Su un'istanza in cui hai impostato <code>API_BEARER_TOKEN</code>, incolla quel token una volta in quella schermata per autorizzare la creazione dell'admin. I ruoli RBAC (admin / operator / viewer) controllano l'accesso a ogni endpoint.</li>
-                <li><strong>Chiavi API</strong> &mdash; ruolo per chiave + ambito <code>allowed_domains</code> per un accesso programmatico granulare. Si ruotano indipendentemente dagli utenti locali.</li>
-                <li><strong>OIDC / SSO (v2.7.0+)</strong> &mdash; Authorization Code + PKCE verso qualsiasi IdP OIDC (Keycloak, Authentik, Okta, Auth0, &hellip;). Mappatura dei ruoli basata sui claim dell'IdP, con confronto non sensibile alle maiuscole. Provisioning JIT o collegamento tramite email, con un controllo su <code>email_verified</code> contro gli IdP con registrazione self-service. Vedi <a href="../../docs/security.html">Security &rarr; OIDC / SSO configuration</a> per la configurazione completa.</li>
+                <li><strong>Utenti locali</strong>: la schermata del primo avvio crea l'admin iniziale. Su un'istanza in cui hai impostato <code>API_BEARER_TOKEN</code>, incolla quel token una volta in quella schermata per autorizzare la creazione dell'admin. I ruoli RBAC (admin / operator / viewer) controllano l'accesso a ogni endpoint.</li>
+                <li><strong>Chiavi API</strong>: ruolo per chiave + ambito <code>allowed_domains</code> per un accesso programmatico granulare. Si ruotano indipendentemente dagli utenti locali.</li>
+                <li><strong>OIDC / SSO (v2.7.0+)</strong>: Authorization Code + PKCE verso qualsiasi IdP OIDC (Keycloak, Authentik, Okta, Auth0, &hellip;). Mappatura dei ruoli basata sui claim dell'IdP, con confronto non sensibile alle maiuscole. Provisioning JIT o collegamento tramite email, con un controllo su <code>email_verified</code> contro gli IdP con registrazione self-service. Vedi <a href="../../docs/security.html">Security &rarr; OIDC / SSO configuration</a> per la configurazione completa.</li>
             </ul>
 
             <h2>Prossimi passi</h2>

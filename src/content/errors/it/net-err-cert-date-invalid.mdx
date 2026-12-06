@@ -13,17 +13,17 @@ tools: ["certificate-decoder", "renewal-calculator"]
 
 Ogni certificato porta una data `notBefore` e una `notAfter`. Il browser rifiuta
 la connessione se l'ora attuale è fuori da quella finestra. Il certificato
-potrebbe essere perfettamente valido — la discrepanza può dipendere anche solo
+potrebbe essere perfettamente valido: la discrepanza può dipendere anche solo
 da un orologio sbagliato sulla macchina del visitatore.
 
 ## Cause comuni
 
-- **Certificato scaduto** — il caso più comune. Un rinnovo non è stato eseguito,
+- **Certificato scaduto**: il caso più comune. Un rinnovo non è stato eseguito,
   oppure è stato eseguito ma il nuovo certificato non è mai stato distribuito o
   ricaricato.
-- **Orologio di sistema errato** — il dispositivo del visitatore ha la data
+- **Orologio di sistema errato**: il dispositivo del visitatore ha la data
   sbagliata, quindi un certificato valido sembra scaduto o non ancora valido.
-- **Certificato appena emesso** — `notBefore` è nel futuro rispetto a un client
+- **Certificato appena emesso**: `notBefore` è nel futuro rispetto a un client
   con l'orologio indietro.
 
 ## Come risolverlo
@@ -44,7 +44,7 @@ certbot renew
 systemctl reload nginx   # il certificato è attivo solo dopo il reload del server
 ```
 
-Rinnovare senza ricaricare il servizio è una trappola classica — il nuovo
+Rinnovare senza ricaricare il servizio è una trappola classica: il nuovo
 certificato è su disco ma il processo in esecuzione serve ancora quello vecchio.
 
 **3. Se il certificato è valido, controlla l'orologio del client.** Sul
@@ -57,10 +57,10 @@ Gli incidenti di scadenza sono quasi sempre un rinnovo mancato o non
 distribuito. Con il CA/Browser Forum che spinge la durata dei certificati verso
 i 47 giorni, il rinnovo manuale smette di essere sostenibile. CertMate rinnova
 automaticamente prima della scadenza **e** esegue un deploy hook per ricaricare
-il servizio, così un certificato rinnovato viene davvero servito — non solo
+il servizio, così un certificato rinnovato viene davvero servito, non solo
 scritto su disco.
 
 ## Errori correlati
 
-- `NET::ERR_CERT_AUTHORITY_INVALID` — problema di catena/fiducia, non di date.
-- `SEC_ERROR_EXPIRED_CERTIFICATE` — l'equivalente in Firefox di questo errore.
+- `NET::ERR_CERT_AUTHORITY_INVALID`: problema di catena/fiducia, non di date.
+- `SEC_ERROR_EXPIRED_CERTIFICATE`: l'equivalente in Firefox di questo errore.

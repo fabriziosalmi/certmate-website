@@ -16,7 +16,7 @@ const table = compareTable(PAGE_VIEW, 'it');
   <h1>CertMate vs cert-manager, Caddy, Traefik e certbot</h1>
   <p class="lead">
     Questi strumenti "fanno tutti TLS", ma risolvono problemi diversi. Ecco una
-    valutazione onesta di dove si colloca ciascuno — e dove CertMate è (e non è)
+    valutazione onesta di dove si colloca ciascuno, e dove CertMate è (e non è)
     la scelta giusta.
   </p>
 
@@ -51,7 +51,7 @@ const table = compareTable(PAGE_VIEW, 'it');
     cert-manager è lo standard de-facto per l'automazione dei certificati dentro
     il cluster. Se ogni workload che ha bisogno di un certificato è un
     <code>Ingress</code> o un <code>Gateway</code> Kubernetes, cert-manager è
-    difficile da battere. Per scelta è solo-Kubernetes — non aiuta con la VM del
+    difficile da battere. Per scelta è solo-Kubernetes: non aiuta con la VM del
     load balancer, il mail server bare-metal o l'appliance a cui serve solo un
     file PEM su disco.
   </p>
@@ -59,7 +59,7 @@ const table = compareTable(PAGE_VIEW, 'it');
   <h3>Usa Caddy o Traefik se <em>sono</em> il tuo edge</h3>
   <p>
     Caddy e Traefik ottengono l'HTTPS automatico praticamente gratis per il
-    traffico che terminano. Ottimo — se Caddy o Traefik è il server davanti alla
+    traffico che terminano. Ottimo, se Caddy o Traefik è il server davanti alla
     tua app. Non sono pensati per essere il punto centrale da cui emettere,
     tracciare e distribuire certificati ad <em>altri</em> sistemi che non passano
     per il loro proxy.
@@ -69,7 +69,7 @@ const table = compareTable(PAGE_VIEW, 'it');
   <p>
     certbot è il client ACME di riferimento, perfetto per uno o pochi host
     pilotati da cron. Quando il numero di host cresce, finisci per scrivere tu
-    l'orchestrazione, l'inventario, il controllo accessi e la logica di deploy —
+    l'orchestrazione, l'inventario, il controllo accessi e la logica di deploy,
     che è esattamente il livello fornito dagli strumenti sopra (e da CertMate).
   </p>
 
@@ -77,8 +77,8 @@ const table = compareTable(PAGE_VIEW, 'it');
   <p>
     CertMate è un <strong>gestore di certificati standalone con interfaccia web e
     API REST</strong>. È la scelta giusta quando devi emettere, rinnovare e
-    <em>distribuire</em> certificati su molti host, provider e CA — dentro o
-    accanto a Kubernetes, su VM, bare metal o appliance — con accesso basato sui
+    <em>distribuire</em> certificati su molti host, provider e CA (dentro o
+    accanto a Kubernetes, su VM, bare metal o appliance), con accesso basato sui
     ruoli e un'API richiamabile dalla tua automazione. Parla {PROVIDER_COUNT}
     provider DNS, più CA (Let's Encrypt, ZeroSSL, Google Trust Services, DigiCert,
     SSL.com, Sectigo, Actalis e una CA privata integrata) e include deploy hook, così un certificato
@@ -88,7 +88,7 @@ const table = compareTable(PAGE_VIEW, 'it');
     <strong>Non</strong> è un controller Kubernetes-native (per il cluster usa
     cert-manager) e non sostituisce l'HTTPS integrato del tuo web server se Caddy
     o Traefik copre già tutto ciò che esegui. Molti team usano CertMate
-    <em>insieme</em> a questi — come control plane centrale e audit-ato per i
+    <em>insieme</em> a questi, come control plane centrale e audit-ato per i
     certificati che vivono fuori dal cluster.
   </p>
 </DocLayout>

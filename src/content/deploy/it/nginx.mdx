@@ -2,7 +2,7 @@
 title: "Deploy di un certificato TLS su Nginx"
 platform: "Nginx"
 description: "Emettere, installare e rinnovare in automatico un certificato Let's Encrypt su Nginx: configurazione full-chain, hook di reload ed errori che causano downtime."
-summary: "Emetti un certificato, punta Nginx alla catena completa e automatizza il rinnovo con reload — evitando la trappola classica del 'rinnovato ma serve ancora il vecchio'."
+summary: "Emetti un certificato, punta Nginx alla catena completa e automatizza il rinnovo con reload, evitando la trappola classica del 'rinnovato ma serve ancora il vecchio'."
 icon: "fa6-solid:server"
 order: 1
 updated: "2026-09-24"
@@ -23,7 +23,7 @@ sudo certbot certonly --webroot -w /var/www/html \
   -d example.com -d www.example.com
 ```
 
-Per i wildcard (`*.example.com`) serve invece DNS-01 — CertMate gestisce DNS-01
+Per i wildcard (`*.example.com`) serve invece DNS-01; CertMate gestisce DNS-01
 su ogni provider supportato senza dover gestire un plugin diverso per ogni host.
 
 Certbot scrive i file in `/etc/letsencrypt/live/example.com/`.

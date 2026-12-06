@@ -1,7 +1,7 @@
 ---
 title: "SEC_ERROR_UNKNOWN_ISSUER"
 errorCode: "SEC_ERROR_UNKNOWN_ISSUER"
-description: "Fix Firefox's SEC_ERROR_UNKNOWN_ISSUER — the certificate issuer is not trusted, usually a missing intermediate or a self-signed / internal CA."
+description: "Fix Firefox's SEC_ERROR_UNKNOWN_ISSUER: the certificate issuer is not trusted, usually a missing intermediate or a self-signed / internal CA."
 summary: "Firefox can't connect the certificate to a trusted root. Almost always a missing intermediate certificate or an internal/self-signed CA Firefox doesn't know."
 browsers: ["Firefox"]
 order: 4
@@ -13,19 +13,19 @@ tools: ["chain-builder"]
 
 `SEC_ERROR_UNKNOWN_ISSUER` is Firefox's counterpart to Chromium's
 `NET::ERR_CERT_AUTHORITY_INVALID`. Firefox ships its **own** trust store
-(independent of the OS), which is why a site can work in Chrome/Edge — they use
-the OS store, which may have cached the intermediate — but fail in Firefox.
+(independent of the OS), which is why a site can work in Chrome/Edge (they use
+the OS store, which may have cached the intermediate) but fail in Firefox.
 
 ## Common causes
 
-- **Missing intermediate certificate** — the server sends only the leaf. Other
+- **Missing intermediate certificate**: the server sends only the leaf. Other
   browsers may have cached the intermediate; Firefox hasn't, so it fails. This
   is the #1 cause.
-- **Self-signed certificate** — no public CA signed it.
-- **Internal/corporate CA** — the issuing root isn't in Firefox's store
+- **Self-signed certificate**: no public CA signed it.
+- **Internal/corporate CA**: the issuing root isn't in Firefox's store
   (remember: Firefox does **not** read the Windows/macOS system store by
   default).
-- **AV / proxy TLS interception** — security software re-signs traffic with a
+- **AV / proxy TLS interception**: security software re-signs traffic with a
   local root Firefox doesn't trust.
 
 ## How to fix it
@@ -61,5 +61,5 @@ deploy hooks as `CERTMATE_FULLCHAIN_PATH`, so the intermediate is never dropped.
 
 ## Related errors
 
-- `NET::ERR_CERT_AUTHORITY_INVALID` — the Chromium equivalent.
-- `SEC_ERROR_EXPIRED_CERTIFICATE` — Firefox, expiry instead of trust.
+- `NET::ERR_CERT_AUTHORITY_INVALID`: the Chromium equivalent.
+- `SEC_ERROR_EXPIRED_CERTIFICATE`: Firefox, expiry instead of trust.
