@@ -90,7 +90,7 @@ const linkClass = 'inline-flex min-h-6 min-w-6 items-center text-gray-600 hover:
     </div>
 
     <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:justify-end" role="group" aria-label={t('language')}>
-      <a href={switchHref} hreflang={other} lang={other} class={controlClass}>
+      <a href={switchHref} hreflang={other} lang={other} class={controlClass} data-lang-choice={other}>
         <Icon name="fa6-solid:globe" aria-hidden="true" />{other === 'it' ? 'Italiano' : 'English'}
       </a>
       <button type="button" data-theme-toggle class={controlClass} aria-label={t('theme')}>
@@ -104,6 +104,19 @@ const linkClass = 'inline-flex min-h-6 min-w-6 items-center text-gray-600 hover:
 <script>
   // Theme toggle: persist the choice; BaseLayout's inline script reads the
   // same key before first paint, and follows the system until a choice exists.
+  // Language: the reader's choice wins over the browser's from now on
+  // (src/lib/language.ts reads it before the first paint).
+  document.querySelectorAll<HTMLElement>('[data-lang-choice]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', link.dataset.langChoice ?? '');
+      } catch {
+        // Storage blocked: this click still opens the other language; the
+        // browser's language applies again on the next arrival.
+      }
+    });
+  });
+
   document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
     toggle.addEventListener('click', () => {
       const next = document.documentElement.classList.toggle('dark') ? 'dark' : 'light';

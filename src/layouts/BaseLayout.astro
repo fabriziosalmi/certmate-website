@@ -2,6 +2,7 @@
 import '~/styles/global.css';
 import { VERSION, PROVIDER_COUNT, GITHUB } from '~/data/site';
 import { ogImageFor } from '~/lib/og';
+import { LANG_INIT } from '~/lib/language';
 
 interface Alternate {
   hreflang: string; // 'en' | 'it' | 'x-default'
@@ -116,6 +117,9 @@ const ldJson = {
     {alternates.map((a) => (
       <link rel="alternate" hreflang={a.hreflang} href={a.href} />
     ))}
+    <!-- The browser's language: an Italian reader arriving on an English page
+         that has an Italian version gets that version (src/lib/language.ts). -->
+    <script is:inline set:html={LANG_INIT}></script>
 
     <!-- Enhanced SEO Meta Tags — preserved from the static site. -->
     <meta name="author" content="Fabrizio Salmi" />
