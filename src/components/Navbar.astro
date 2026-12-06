@@ -4,13 +4,10 @@ import { NAV_LINKS, NAV_EXTERNAL_LINKS, isCurrentSection, navLabel, type NavLoca
 
 interface Props {
   lang?: NavLocale;
-  /**
-   * The same page in the other language, when there is one. Without it the
-   * switch goes to the other language's home, which is the only page every
-   * route is sure to have a counterpart for.
-   */
-  altHref?: string;
 }
+
+// The language and theme controls are in the footer: both follow the browser
+// and the system on their own, so the header keeps only the navigation.
 
 // One header for every Astro page. The error, deploy, comparison and Italian
 // pages used to carry a two-link header of their own, from which a reader
@@ -21,9 +18,7 @@ interface Props {
 // are no longer here: they only meant something on the home, which is one
 // scroll, and they pushed the entries that lead to other pages -- errors,
 // deploy guides, changelog -- out of a header that had eleven items.
-const { lang = 'en', altHref } = Astro.props;
-const other: NavLocale = lang === 'en' ? 'it' : 'en';
-const switchHref = altHref ?? (other === 'en' ? '/' : '/it/');
+const { lang = 'en' } = Astro.props;
 const current = Astro.url.pathname;
 const isCurrent = (href: string) => isCurrentSection(href, current);
 const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
@@ -36,7 +31,7 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
   <div class="container-x flex h-16 items-center justify-between gap-4">
     <a href={lang === 'en' ? '/' : '/it/'} class="flex shrink-0 items-center gap-2.5" aria-label={t('home')}>
       <img
-        src="/assets/certmate_logo.png"
+        src="/assets/certmate_mark.png"
         alt=""
         class="h-10 w-10"
         width="40"
@@ -81,24 +76,6 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
     </ul>
 
     <div class="flex items-center gap-1">
-      <a
-        href={switchHref}
-        hreflang={other}
-        lang={other}
-        class="inline-flex h-11 min-w-11 items-center justify-center px-2 text-sm font-semibold uppercase text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
-        aria-label={other === 'it' ? 'Italiano' : 'English'}
-      >{other}</a>
-
-      <button
-        type="button"
-        data-theme-toggle
-        class="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
-        aria-label={t('theme')}
-      >
-        <Icon name="fa6-solid:sun" class="hidden dark:inline" aria-hidden="true" />
-        <Icon name="fa6-solid:moon" class="inline dark:hidden" aria-hidden="true" />
-      </button>
-
       <button
         id="nav-hamburger"
         type="button"
@@ -153,20 +130,6 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
 </nav>
 
 <script>
-  // Theme toggle: persist the choice; BaseLayout's inline script reads the
-  // same key before first paint.
-  document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
-    toggle.addEventListener('click', () => {
-      const next = document.documentElement.classList.toggle('dark') ? 'dark' : 'light';
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        // Storage blocked (private window, site data off): the theme still
-        // flips for this page, it just is not remembered.
-      }
-    });
-  });
-
   const burger = document.getElementById('nav-hamburger');
   const mobile = document.getElementById('nav-menu-mobile');
   const setOpen = (open: boolean) => {

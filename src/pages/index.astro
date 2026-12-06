@@ -20,7 +20,7 @@ import Footer from '~/components/Footer.astro';
      ("If two pages don't both point to each other, the tags will be
      ignored"), so the Italian home was not connected to this one at all. -->
 <BaseLayout alternates={alternatesFor('/')} product>
-  <Navbar altHref="/it/" />
+  <Navbar />
   <main id="main-content" class="flex-1">
     <Hero />
     <WhatsNew />
@@ -33,5 +33,5 @@ import Footer from '~/components/Footer.astro';
     <Api />
     <Cta />
   </main>
-  <Footer />
+  <Footer altHref="/it/" />
 </BaseLayout>

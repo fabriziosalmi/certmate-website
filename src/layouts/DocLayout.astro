@@ -79,7 +79,7 @@ const crumbLd = {
     />
   ))}
 
-  <Navbar lang={lang} altHref={localizedPath(otherLocale, path)} />
+  <Navbar lang={lang} />
 
   {/* overflow-wrap:anywhere, not break-words: error codes such as
      MOZILLA_PKIX_ERROR_CA_CERT_USED_AS_END_ENTITY are one 45-character token,
@@ -148,5 +148,5 @@ const crumbLd = {
     </aside>
   </main>
 
-  <Footer />
+  <Footer lang={lang} altHref={localizedPath(otherLocale, path)} />
 </BaseLayout>
