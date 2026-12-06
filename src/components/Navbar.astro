@@ -30,7 +30,7 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
 ---
 
 <nav
-  class="sticky top-0 z-40 border-b border-gray-200 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-gray-800 dark:bg-gray-950/80 dark:supports-[backdrop-filter]:bg-gray-950/60"
+  class="sticky top-0 z-40 border-b border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-950"
   aria-label={t('mainNav')}
 >
   <div class="container-x flex h-16 items-center justify-between gap-4">
@@ -55,7 +55,7 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
             <a
               href={href}
               aria-current={isCurrent(href) ? 'page' : undefined}
-              class="whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 xl:px-3 hover:text-gray-900 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white dark:aria-[current=page]:text-primary-500"
+              class="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-700 xl:px-3 hover:text-gray-900 hover:underline underline-offset-4 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:text-white dark:aria-[current=page]:text-primary-500"
             >
               {t(link.key)}
             </a>
@@ -67,7 +67,7 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
         <li>
           <a
             href={link.href}
-            class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-sm xl:px-3 font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+            class="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-2 text-sm xl:px-3 font-medium text-gray-700 hover:text-gray-900 hover:underline underline-offset-4 dark:text-gray-300 dark:hover:text-white"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -85,14 +85,14 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
         href={switchHref}
         hreflang={other}
         lang={other}
-        class="inline-flex h-11 min-w-11 items-center justify-center rounded-md px-2 text-sm font-semibold uppercase text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+        class="inline-flex h-11 min-w-11 items-center justify-center px-2 text-sm font-semibold uppercase text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
         aria-label={other === 'it' ? 'Italiano' : 'English'}
       >{other}</a>
 
       <button
         type="button"
         data-theme-toggle
-        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+        class="inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
         aria-label={t('theme')}
       >
         <Icon name="fa6-solid:sun" class="hidden dark:inline" aria-hidden="true" />
@@ -102,7 +102,7 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
       <button
         id="nav-hamburger"
         type="button"
-        class="group inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-600 hover:bg-gray-100 lg:hidden dark:text-gray-300 dark:hover:bg-gray-800"
+        class="group inline-flex h-11 w-11 items-center justify-center text-gray-600 hover:bg-gray-100 lg:hidden dark:text-gray-300 dark:hover:bg-gray-800"
         aria-label={t('menu')}
         aria-expanded="false"
         aria-controls="nav-menu-mobile"
@@ -125,7 +125,7 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
             <a
               href={href}
               aria-current={isCurrent(href) ? 'page' : undefined}
-              class="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-gray-700 hover:bg-gray-100 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:bg-gray-800"
+              class="flex min-h-11 items-center px-3 text-base font-medium text-gray-700 hover:bg-gray-100 aria-[current=page]:text-primary dark:text-gray-300 dark:hover:bg-gray-800"
             >
               {t(link.key)}
             </a>
@@ -137,7 +137,7 @@ const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
         <li>
           <a
             href={link.href}
-            class="flex min-h-11 items-center gap-2 rounded-md px-3 text-base font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+            class="flex min-h-11 items-center gap-2 px-3 text-base font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
             target="_blank"
             rel="noopener noreferrer"
           >

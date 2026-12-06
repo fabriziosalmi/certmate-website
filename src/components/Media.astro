@@ -22,7 +22,7 @@ const { items = [] } = Astro.props;
 {items.length > 0 && (
   <div class="not-prose my-8 space-y-8">
     {items.map((item) => (
-      <figure class="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
+      <figure class="overflow-hidden border border-gray-900 dark:border-gray-700">
         {item.type === 'video' && (
           <>
             <video
