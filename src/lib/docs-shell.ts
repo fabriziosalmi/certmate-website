@@ -122,12 +122,10 @@ export const THEME_INIT =
 
 const NEW_TAB = 'target="_blank" rel="noopener noreferrer"';
 
-export function renderHeader(opts: { locale: NavLocale; pathname: string; altHref?: string }): string {
+export function renderHeader(opts: { locale: NavLocale; pathname: string }): string {
   const { locale, pathname } = opts;
   const t = (k: Parameters<typeof navLabel>[1]) => esc(navLabel(locale, k));
-  const other: NavLocale = locale === 'en' ? 'it' : 'en';
   const home = locale === 'en' ? '/' : '/it/';
-  const altHref = opts.altHref ?? (other === 'en' ? '/' : '/it/');
   const current = (href: string) => (isCurrentSection(href, pathname) ? ' aria-current="page"' : '');
 
   const internal = NAV_LINKS.map((l) => {
@@ -143,15 +141,7 @@ export function renderHeader(opts: { locale: NavLocale; pathname: string; altHre
 
   const brand =
     `<a class="site-nav-brand"${hrefAttr(home)} aria-label="${t('home')}">` +
-    '<img src="/assets/certmate_logo.png" alt="" width="40" height="40"><span>CertMate</span></a>';
-  const lang =
-    `<a class="site-nav-control site-nav-lang"${hrefAttr(altHref)} hreflang="${other}" lang="${other}" ` +
-    `aria-label="${other === 'it' ? 'Italiano' : 'English'}">${other.toUpperCase()}</a>`;
-  const theme =
-    `<button class="site-nav-control" type="button" data-theme-toggle aria-label="${t('theme')}">` +
-    svgIcon('fa6-solid:moon', 'site-icon only-light') +
-    svgIcon('fa6-solid:sun', 'site-icon only-dark') +
-    '</button>';
+    '<img src="/assets/certmate_mark.png" alt="" width="40" height="40"><span>CertMate</span></a>';
   const burger =
     '<button class="site-nav-control site-nav-burger" type="button" id="nav-hamburger" ' +
     `aria-label="${t('menu')}" aria-expanded="false" aria-controls="nav-menu-mobile">` +
@@ -164,8 +154,6 @@ export function renderHeader(opts: { locale: NavLocale; pathname: string; altHre
     ${brand}
     <ul class="site-nav-links">${internal}<li class="site-nav-sep" aria-hidden="true"></li>${external}</ul>
     <div class="site-nav-controls">
-      ${lang}
-      ${theme}
       ${burger}
     </div>
   </div>
@@ -175,7 +163,16 @@ export function renderHeader(opts: { locale: NavLocale; pathname: string; altHre
 </nav>`;
 }
 
-export function renderFooter(): string {
+/**
+ * Language and theme follow the browser and the system (THEME_INIT applies the
+ * system theme before the first paint), so their controls are at the foot,
+ * small, as on the Astro pages' Footer.astro.
+ */
+export function renderFooter(opts: { locale: NavLocale; altHref?: string }): string {
+  const { locale } = opts;
+  const t = (k: Parameters<typeof navLabel>[1]) => esc(navLabel(locale, k));
+  const other: NavLocale = locale === 'en' ? 'it' : 'en';
+  const altHref = opts.altHref ?? (other === 'en' ? '/' : '/it/');
   const year = new Date().getFullYear();
   const social = FOOTER_SOCIAL_LINKS.map(
     (s) =>
@@ -200,7 +197,7 @@ export function renderFooter(): string {
     `<a class="site-footer-credit"${hrefAttr(c.href)} ${NEW_TAB}>${esc(c.label)}</a>`;
   const brand =
     '<div class="site-footer-brand">' +
-    '<img src="/assets/certmate_logo.png" alt="" width="36" height="36" loading="lazy">' +
+    '<img src="/assets/certmate_mark.png" alt="" width="40" height="40" loading="lazy">' +
     '<span>CertMate</span></div>';
   return `<footer class="site-footer">
   <div class="site-footer-inner">
@@ -215,6 +212,10 @@ export function renderFooter(): string {
     <div class="site-footer-bottom">
       <p>&copy; ${year} CertMate. Licensed under MIT License.</p>
       <p>Built by ${credit(FOOTER_CREDITS.author)} and ${credit(FOOTER_CREDITS.contributors)}.</p>
+    </div>
+    <div class="site-footer-controls" role="group" aria-label="${t('language')}">
+      <a class="site-footer-control"${hrefAttr(altHref)} hreflang="${other}" lang="${other}">${svgIcon('fa6-solid:globe')}${other === 'it' ? 'Italiano' : 'English'}</a>
+      <button class="site-footer-control" type="button" data-theme-toggle aria-label="${t('theme')}">${svgIcon('fa6-solid:moon', 'site-icon only-light')}<span class="only-light">${t('themeDark')}</span>${svgIcon('fa6-solid:sun', 'site-icon only-dark')}<span class="only-dark">${t('themeLight')}</span></button>
     </div>
   </div>
 </footer>`;
@@ -355,7 +356,7 @@ export function applyShell(
   };
   let out = inlineFontAwesome(html, opts.source);
   out = swap(out, /<!-- SITE_HEADER:[^>]*-->/, renderHeader(opts), 'SITE_HEADER');
-  out = swap(out, /<!-- SITE_FOOTER:[^>]*-->/, renderFooter(), 'SITE_FOOTER');
+  out = swap(out, /<!-- SITE_FOOTER:[^>]*-->/, renderFooter(opts), 'SITE_FOOTER');
   out = swap(out, /<\/head>/, `    ${THEME_INIT}\n    ${ANALYTICS}\n</head>`, '</head>');
   out = swap(out, /<\/body>/, `    <script src="/docs/shell.js" defer></script>\n</body>`, '</body>');
   out = addToc(out, opts.locale);

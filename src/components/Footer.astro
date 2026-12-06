@@ -1,6 +1,25 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { FOOTER_BLURB, FOOTER_COLUMNS, FOOTER_CREDITS, FOOTER_SOCIAL_LINKS } from '~/data/nav';
+import { FOOTER_BLURB, FOOTER_COLUMNS, FOOTER_CREDITS, FOOTER_SOCIAL_LINKS, navLabel, type NavLocale } from '~/data/nav';
+
+interface Props {
+  lang?: NavLocale;
+  /**
+   * The same page in the other language, when there is one. Without it the
+   * switch goes to the other language's home, which is the only page every
+   * route is sure to have a counterpart for.
+   */
+  altHref?: string;
+}
+
+// Language and theme follow the browser and the system (BaseLayout's inline
+// script applies the system theme before the first paint), so their controls
+// are here, small, for whoever wants the other one.
+const { lang = 'en', altHref } = Astro.props;
+const other: NavLocale = lang === 'en' ? 'it' : 'en';
+const switchHref = altHref ?? (other === 'en' ? '/' : '/it/');
+const t = (key: Parameters<typeof navLabel>[1]) => navLabel(lang, key);
+const controlClass = 'inline-flex min-h-6 items-center gap-1.5 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white';
 // The columns live in src/data/nav.ts, which the documentation pages render
 // from too.
 const year = new Date().getFullYear();
@@ -14,11 +33,11 @@ const linkClass = 'inline-flex min-h-6 min-w-6 items-center text-gray-600 hover:
       <div>
         <div class="flex items-center gap-2.5">
           <img
-            src="/assets/certmate_logo.png"
+            src="/assets/certmate_mark.png"
             alt=""
-            class="h-9 w-9"
-            width="36"
-            height="36"
+            class="h-10 w-10"
+            width="40"
+            height="40"
             loading="lazy"
             decoding="async"
           />
@@ -69,5 +88,31 @@ const linkClass = 'inline-flex min-h-6 min-w-6 items-center text-gray-600 hover:
         <a href={FOOTER_CREDITS.contributors.href} target="_blank" rel="noopener noreferrer" class="font-medium text-gray-700 underline decoration-gray-300 underline-offset-2 hover:text-primary dark:text-gray-300 dark:decoration-gray-600">{FOOTER_CREDITS.contributors.label}</a>.
       </p>
     </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:justify-end" role="group" aria-label={t('language')}>
+      <a href={switchHref} hreflang={other} lang={other} class={controlClass}>
+        <Icon name="fa6-solid:globe" aria-hidden="true" />{other === 'it' ? 'Italiano' : 'English'}
+      </a>
+      <button type="button" data-theme-toggle class={controlClass} aria-label={t('theme')}>
+        <Icon name="fa6-solid:moon" class="dark:hidden" aria-hidden="true" /><span class="dark:hidden">{t('themeDark')}</span>
+        <Icon name="fa6-solid:sun" class="hidden dark:inline" aria-hidden="true" /><span class="hidden dark:inline">{t('themeLight')}</span>
+      </button>
+    </div>
   </div>
 </footer>
+
+<script>
+  // Theme toggle: persist the choice; BaseLayout's inline script reads the
+  // same key before first paint, and follows the system until a choice exists.
+  document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.classList.toggle('dark') ? 'dark' : 'light';
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Storage blocked (private window, site data off): the theme still
+        // flips for this page, it just is not remembered.
+      }
+    });
+  });
+</script>

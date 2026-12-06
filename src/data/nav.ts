@@ -15,6 +15,9 @@ type Key =
   | 'mainNav'
   | 'home'
   | 'theme'
+  | 'themeDark'
+  | 'themeLight'
+  | 'language'
   | 'menu'
   | 'newTab';
 
@@ -30,6 +33,9 @@ const LABELS: Record<NavLocale, Record<Key, string>> = {
     mainNav: 'Main navigation',
     home: 'CertMate home',
     theme: 'Toggle color theme',
+    themeDark: 'Dark theme',
+    themeLight: 'Light theme',
+    language: 'Language and theme',
     menu: 'Toggle navigation menu',
     newTab: '(opens in new tab)',
   },
@@ -44,6 +50,9 @@ const LABELS: Record<NavLocale, Record<Key, string>> = {
     mainNav: 'Navigazione principale',
     home: 'CertMate, home in italiano',
     theme: 'Cambia tema chiaro o scuro',
+    themeDark: 'Tema scuro',
+    themeLight: 'Tema chiaro',
+    language: 'Lingua e tema',
     menu: 'Apri o chiudi il menu',
     newTab: '(si apre in una nuova scheda)',
   },
