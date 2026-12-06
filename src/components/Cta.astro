@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { GITHUB } from '~/data/site';
 // Hero-style call-to-action band at the foot of the home. It carries id="docs"
 // because the Documentation section that used to have it is gone, and links
@@ -9,26 +8,24 @@ import { GITHUB } from '~/data/site';
 // self-hosting one — one command, and your keys never leave your box.
 ---
 
-<section id="docs" class="border-b border-gray-200 bg-gradient-to-br from-blue-50 via-white to-cyan-50 py-20 dark:border-gray-800 dark:from-blue-950/30 dark:via-gray-950 dark:to-cyan-950/30">
+<section id="docs" class="bg-gray-950 py-16 text-white sm:py-24">
   <div class="container-x">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 class="section-title">Run it on your own infrastructure</h2>
-      <p class="section-description">
-        Self-host it in minutes: one <code class="rounded bg-white/60 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-gray-800">docker run</code> brings up the setup wizard on <code class="rounded bg-white/60 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-gray-800">localhost:8000</code>. Your certificates, private keys and audit trail stay on your box &mdash; nothing phones home.
+    <div class="grid gap-6 border-t-2 border-white pt-6 lg:grid-cols-12 lg:gap-8">
+      <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:col-span-5">Run it on your own infrastructure</h2>
+      <p class="text-base text-gray-300 sm:text-lg lg:col-span-7 lg:pt-1">
+        Self-host it in minutes: one <code class="bg-gray-800 px-1.5 py-0.5 font-mono text-[0.9em] text-gray-100">docker run</code> brings up the setup wizard on <code class="bg-gray-800 px-1.5 py-0.5 font-mono text-[0.9em] text-gray-100">localhost:8000</code>. Your certificates, private keys and audit trail stay on your box &mdash; nothing phones home.
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <div class="flex flex-wrap gap-3 lg:col-span-7 lg:col-start-6">
         <a
           href={GITHUB}
-          class="btn btn-primary"
+          class="inst-btn bg-white text-gray-900 hover:bg-gray-200"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Icon name="fa6-brands:github" aria-hidden="true" />
           Get Started on GitHub
           <span class="sr-only">(opens in new tab)</span>
         </a>
-        <a href="/docs/" class="btn btn-secondary">
-          <Icon name="fa6-solid:book" aria-hidden="true" />
+        <a href="/docs/" class="inst-btn border-2 border-white text-white hover:bg-gray-800">
           Read Documentation
         </a>
       </div>

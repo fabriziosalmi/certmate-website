@@ -39,22 +39,22 @@ const shots: Shot[] = [
 ];
 ---
 
-<section id="screenshots" class="border-b border-gray-200 py-20 dark:border-gray-800" aria-labelledby="screenshots-title">
+<section id="screenshots" class="inst-section" aria-labelledby="screenshots-title">
   <div class="container-x">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 id="screenshots-title" class="section-title">What it looks like</h2>
-      <p class="section-description">
+    <div class="inst-head">
+      <h2 id="screenshots-title" class="inst-title">What it looks like</h2>
+      <p class="inst-desc">
         A real UI capture from a running instance. The web interface is
         designed for operators — certificate status, expiry and deployment
         surfaced at a glance from a single dashboard.
       </p>
     </div>
 
-    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
       {
         shots.map((s) => (
           <figure
-            class={`overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 ${s.full ? 'lg:col-span-2' : ''}`}
+            class={`overflow-hidden border border-gray-900 bg-white dark:border-gray-700 dark:bg-gray-900 ${s.full ? 'lg:col-span-2' : ''}`}
           >
             <img
               src={s.src}
@@ -65,7 +65,7 @@ const shots: Shot[] = [
               decoding="async"
               class="block h-auto w-full"
             />
-            <figcaption class="border-t border-gray-200 bg-gray-50 px-4 py-3 text-xs text-gray-600 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 sm:text-sm">
+            <figcaption class="border-t border-gray-900 bg-white px-4 py-3 text-xs text-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 sm:text-sm">
               {s.caption}
             </figcaption>
           </figure>

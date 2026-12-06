@@ -36,13 +36,13 @@ function cellTint(v: string): string {
 }
 ---
 
-<section id="comparison" class="border-b border-gray-200 py-20 dark:border-gray-800" aria-labelledby="comparison-title">
+<section id="comparison" class="inst-section" aria-labelledby="comparison-title">
   <div class="container-x">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 id="comparison-title" class="section-title">
+    <div class="inst-head">
+      <h2 id="comparison-title" class="inst-title">
         How does CertMate compare?
       </h2>
-      <p class="section-description">
+      <p class="inst-desc">
         Pick the tool that matches your environment. CertMate is the right
         answer when you want a web UI + REST API + many DNS providers
         outside Kubernetes; cert-manager wins inside a Kubernetes cluster;
@@ -51,9 +51,9 @@ function cellTint(v: string): string {
       </p>
     </div>
 
-    <div class="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+    <div class="mt-10 overflow-x-auto border-y-2 border-gray-900 dark:border-gray-100">
       <table class="w-full text-left text-sm">
-        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-500 dark:bg-gray-900 dark:text-gray-400">
+        <thead class="border-b border-gray-900 text-xs uppercase tracking-wide text-gray-500 dark:border-gray-100 dark:text-gray-400">
           <tr>
             <th scope="col" class="px-4 py-3">Feature</th>
             {table.columns.map((c, i) => (
@@ -78,7 +78,7 @@ function cellTint(v: string): string {
       </table>
     </div>
 
-    <p class="mx-auto mt-6 max-w-3xl text-center text-xs text-gray-500 dark:text-gray-400">
+    <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
       {COMPARE_CHECKED.en}
     </p>
   </div>
