@@ -70,7 +70,7 @@ const entries = (await getCollection('deploy'))
       <li>
         <a
           href={localizedPath('it', `/deploy/${e.id.replace(/^it\//, '')}`)}
-          class="flex h-full items-start gap-3 rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary dark:border-gray-700"
+          class="flex h-full items-start gap-3 border-t border-gray-300 pb-4 pt-4 transition-colors hover:border-primary dark:border-gray-700"
         >
           <Icon name={e.data.icon} class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <span>

@@ -73,7 +73,7 @@ const sections = [
       <li>
         <a
           href={s.href}
-          class="flex h-full items-start gap-3 rounded-lg border border-gray-200 p-4 transition-colors hover:border-primary dark:border-gray-700"
+          class="flex h-full items-start gap-3 border-t border-gray-300 pb-4 pt-4 transition-colors hover:border-primary dark:border-gray-700"
         >
           <Icon name={s.icon} class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <span>
@@ -147,13 +147,13 @@ const sections = [
   <p class="not-prose mt-6 flex flex-wrap gap-3">
     <a
       href="/"
-      class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700"
+      class="inst-btn inst-btn-primary"
     >
       Sito in inglese
     </a>
     <a
       href={GITHUB}
-      class="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary dark:border-gray-700 dark:text-gray-200"
+      class="inst-btn inst-btn-secondary"
     >
       <Icon name="fa6-brands:github" aria-hidden="true" />
       Codice sorgente

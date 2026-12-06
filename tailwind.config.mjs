@@ -30,15 +30,6 @@ export default {
       maxWidth: {
         container: '1200px',
       },
-      animation: {
-        'gradient-shift': 'gradient-shift 6s ease-in-out infinite',
-      },
-      keyframes: {
-        'gradient-shift': {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-      },
       // The typography plugin draws a backtick before and after inline code
       // by default. A reader sees `notAfter` with the backticks, which looks
       // like markdown that failed to render. The code face and background

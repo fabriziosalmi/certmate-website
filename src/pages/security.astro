@@ -29,24 +29,18 @@ const disclosureRows = [
   <Navbar />
   <main id="main-content" class="flex-1">
     <!-- Header -->
-    <section class="relative overflow-hidden border-b border-gray-200 dark:border-gray-800">
-      <div
-        class="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900"
-        aria-hidden="true"
-      >
-      </div>
+    <section>
       {/* The hero sits in the same max-w-3xl column as the sections below, so
          the page has one left edge; it used to start 180px further left. */}
-      <div class="container-x py-16 sm:py-20">
+      <div class="container-x pb-2 pt-16 sm:pt-20">
         <div class="mx-auto max-w-3xl">
-        <div class="badge bg-blue-50 text-primary ring-1 ring-inset ring-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:ring-blue-800">
-          <Icon name="fa6-solid:shield-halved" aria-hidden="true" />
+        <div class="inst-kicker">
           <span>Security &amp; trust</span>
         </div>
-        <h1 class="mt-5 max-w-3xl text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+        <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-gray-900 dark:text-white sm:text-5xl">
           Verifiable by design, and honest about the limits.
         </h1>
-        <p class="mt-5 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
+        <p class="mt-6 max-w-2xl text-lg text-gray-700 dark:text-gray-300">
           CertMate handles TLS private keys, ACME account credentials and DNS
           provider tokens. This page states exactly how we take reports, what
           the audit trail proves (and what it does not), how a release is gated,
@@ -57,9 +51,9 @@ const disclosureRows = [
     </section>
 
     <!-- Coordinated disclosure -->
-    <section class="border-b border-gray-200 py-16 dark:border-gray-800">
+    <section class="inst-section">
       <div class="container-x">
-        <div class="mx-auto max-w-3xl">
+        <div class="mx-auto max-w-3xl border-t-2 border-gray-900 pt-6 dark:border-gray-100">
           <h2 class="section-title">
             Coordinated disclosure
           </h2>
@@ -72,7 +66,7 @@ const disclosureRows = [
             ships. Email is the documented fallback if you cannot use advisories.
           </p>
 
-          <div class="mt-8 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
+          <div class="mt-8 overflow-hidden border border-gray-200 dark:border-gray-800">
             <table class="w-full text-left text-sm">
               <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
                 {disclosureRows.map((r) => (
@@ -86,13 +80,11 @@ const disclosureRows = [
           </div>
 
           <div class="mt-6 flex flex-wrap gap-3">
-            <a href={NEW_ADVISORY_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              <Icon name="fa6-solid:lock" aria-hidden="true" />
+            <a href={NEW_ADVISORY_URL} class="inst-btn inst-btn-primary" target="_blank" rel="noopener noreferrer">
               Report privately
               <span class="sr-only">(opens in new tab)</span>
             </a>
-            <a href={SECURITY_URL} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-              <Icon name="fa6-brands:github" aria-hidden="true" />
+            <a href={SECURITY_URL} class="inst-btn inst-btn-secondary" target="_blank" rel="noopener noreferrer">
               Repository Security tab
               <span class="sr-only">(opens in new tab)</span>
             </a>
@@ -102,9 +94,9 @@ const disclosureRows = [
     </section>
 
     <!-- Audit trail -->
-    <section class="border-b border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-gray-900/30">
+    <section class="inst-section">
       <div class="container-x">
-        <div class="mx-auto max-w-3xl">
+        <div class="mx-auto max-w-3xl border-t-2 border-gray-900 pt-6 dark:border-gray-100">
           <h2 class="section-title">
             An audit trail you can verify off the box
           </h2>
@@ -127,7 +119,7 @@ const disclosureRows = [
             their own machine, without ever running or reaching your instance.
           </p>
 
-          <div class="mt-8 overflow-hidden rounded-xl border border-gray-200 bg-gray-900 dark:border-gray-800">
+          <div class="mt-8 overflow-hidden border border-gray-900 bg-gray-900 dark:border-gray-700">
             <div class="flex items-center justify-between border-b border-gray-800 bg-gray-950 px-4 py-2 text-xs text-gray-400">
               <span>Verify the chain, and verify a signed export off the box</span>
             </div>
@@ -138,7 +130,7 @@ const disclosureRows = [
 <span class="text-emerald-400">$</span> python -m modules.core.audit_verify --bundle bundle.json --pubkey instance.pem</code></pre>
           </div>
 
-          <div class="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-900/50 dark:bg-amber-900/10">
+          <div class="mt-8 border border-amber-200 bg-amber-50 p-5 dark:border-amber-900/50 dark:bg-amber-900/10">
             <h3 class="flex items-center gap-2 text-base font-semibold text-amber-900 dark:text-amber-200">
               <Icon name="fa6-solid:circle-info" aria-hidden="true" />
               The honest threat model
@@ -162,9 +154,9 @@ const disclosureRows = [
     </section>
 
     <!-- Gated releases -->
-    <section class="border-b border-gray-200 py-16 dark:border-gray-800">
+    <section class="inst-section">
       <div class="container-x">
-        <div class="mx-auto max-w-3xl">
+        <div class="mx-auto max-w-3xl border-t-2 border-gray-900 pt-6 dark:border-gray-100">
           <h2 class="section-title">
             Releases are gated on a real certificate
           </h2>
@@ -183,9 +175,9 @@ const disclosureRows = [
     </section>
 
     <!-- Open posture -->
-    <section class="border-b border-gray-200 bg-gray-50 py-16 dark:border-gray-800 dark:bg-gray-900/30">
+    <section class="inst-section">
       <div class="container-x">
-        <div class="mx-auto max-w-3xl">
+        <div class="mx-auto max-w-3xl border-t-2 border-gray-900 pt-6 dark:border-gray-100">
           <h2 class="section-title">
             An open security posture
           </h2>
@@ -226,7 +218,7 @@ const disclosureRows = [
             </a>
           </div>
 
-          <div class="mt-8 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-950">
+          <div class="mt-8 border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-950">
             <h3 class="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-white">
               <Icon name="fa6-solid:list-check" class="text-primary" aria-hidden="true" />
               Candid about dependency risk
@@ -256,7 +248,7 @@ const disclosureRows = [
     </section>
 
     <!-- Related -->
-    <section class="py-16">
+    <section class="inst-section">
       <div class="container-x">
         <div class="mx-auto max-w-3xl text-sm text-gray-500 dark:text-gray-400">
           <p>

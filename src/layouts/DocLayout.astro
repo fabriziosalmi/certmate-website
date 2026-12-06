@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Footer from '~/components/Footer.astro';
 import Navbar from '~/components/Navbar.astro';
@@ -110,13 +109,13 @@ const crumbLd = {
       </ol>
     </nav>
 
-    <article class="prose prose-slate max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-a:text-primary">
+    <article class="prose prose-slate max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-pre:rounded-none prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-a:text-primary">
       <slot />
       <Media items={media} />
     </article>
 
     {tools.length > 0 && (
-      <aside class="not-prose mt-12 rounded-xl border border-gray-200 p-6 dark:border-gray-700">
+      <aside class="not-prose mt-12 border-t-2 border-gray-900 pt-6 dark:border-gray-100">
         <h2 class="mb-1 text-lg font-semibold text-gray-900 dark:text-white">{t.toolsCta}</h2>
         <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">{t.toolsBody}</p>
         <ul class="flex flex-wrap gap-3">
@@ -124,8 +123,8 @@ const crumbLd = {
             <li>
               <a
                 href={toolUrl(lang, slug)}
-                class="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold
-                  text-gray-700 hover:border-primary hover:text-primary dark:border-gray-600 dark:text-gray-200"
+                class="inline-flex items-center gap-2 border border-gray-900 px-4 py-2 text-sm font-semibold
+                  text-gray-900 hover:bg-gray-100 dark:border-gray-100 dark:text-gray-100 dark:hover:bg-gray-800"
               >
                 {TOOLS[slug][lang]}
               </a>
@@ -135,14 +134,14 @@ const crumbLd = {
       </aside>
     )}
 
-    <aside class="not-prose mt-12 rounded-xl border border-primary-100 bg-primary-50 p-6 dark:border-primary-900/40 dark:bg-primary-900/10">
+    <aside class="not-prose mt-12 border-t-2 border-gray-900 pt-6 dark:border-gray-100">
       <h2 class="mb-1 text-lg font-semibold text-gray-900 dark:text-white">{t.automateCta}</h2>
       <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">{t.automateBody}</p>
       <div class="flex flex-wrap gap-3">
-        <a href="https://github.com/fabriziosalmi/certmate" class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700">
-          <Icon name="fa6-brands:github" /> {t.automateBtn}
+        <a href="https://github.com/fabriziosalmi/certmate" class="inst-btn inst-btn-primary">
+          {t.automateBtn}
         </a>
-        <a href={t.docsHref} class="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary dark:border-gray-700 dark:text-gray-200">
+        <a href={t.docsHref} class="inst-btn inst-btn-secondary">
           {t.docsBtn}
         </a>
       </div>

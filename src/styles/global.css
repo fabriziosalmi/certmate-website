@@ -74,60 +74,17 @@
     @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
   }
   .section-title {
-    @apply text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl;
+    @apply text-3xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white sm:text-4xl;
   }
   .section-description {
     @apply mt-4 text-lg text-gray-600 dark:text-gray-300;
   }
-  .gradient-text {
-    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #2563eb 100%);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    @apply animate-gradient-shift;
-  }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary;
-  }
-  .btn-primary {
-    @apply bg-primary text-white shadow-sm hover:bg-primary-700;
-  }
-  .btn-secondary {
-    @apply border border-gray-300 bg-white text-gray-900 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700;
-  }
-  .card {
-    /* Hover affordance via ring + shadow elevation only — NO translate. A
-       subtle vertical lift on every card created micro-motion fatigue and
-       disrupted reading of the card the cursor was hovering. The ring is
-       on a half-transparent primary tint so the visual signal reads as
-       "this is selectable" without recolouring the card body. Linked
-       cards add `group-hover:translate-x-0.5` to internal arrow glyphs
-       only, which keeps motion local and reading-stable. */
-    @apply rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/30 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-primary/50;
-  }
-  .code-block {
-    @apply overflow-hidden rounded-xl border border-gray-200 bg-gray-900 dark:border-gray-800;
-  }
-  .code-block-header {
-    @apply flex items-center justify-between border-b border-gray-800 bg-gray-950 px-4 py-2 text-xs text-gray-400;
-  }
-  .code-block pre {
-    /* `whitespace-pre-wrap` lets long shell commands wrap at the panel edge
-       instead of producing a horizontal scrollbar that hung off the bottom
-       of every code panel in the previous design. `break-words` avoids the
-       1px gutter from a stray super-long token. `overflow-x-auto` stays as
-       a safety net for genuinely unbreakable content on a tiny viewport. */
-    @apply overflow-x-auto whitespace-pre-wrap break-words p-4 text-sm leading-relaxed text-gray-100;
-  }
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-xs font-semibold;
   }
 
-  /* The home page's institutional style: ruled sections, large type, flat
-     surfaces, one accent. Only the home's own components use these classes;
-     the shared ones above stay as the other pages use them. */
+  /* The site's institutional style: ruled sections, large type, flat
+     surfaces, one accent. */
   .inst-section {
     @apply py-10 sm:py-14;
   }
