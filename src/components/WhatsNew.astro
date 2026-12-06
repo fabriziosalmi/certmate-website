@@ -10,29 +10,28 @@ import UpdateRow from '~/components/UpdateRow.astro';
 const [latest, ...earlier] = updates;
 ---
 
-<section class="border-b border-gray-200 py-20 dark:border-gray-800" aria-labelledby="whats-new-title">
+<section class="inst-section" aria-labelledby="whats-new-title">
   <div class="container-x">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 id="whats-new-title" class="section-title">
+    <div class="inst-head">
+      <h2 id="whats-new-title" class="inst-title">
         What's New in CertMate
       </h2>
-      <p class="section-description">The latest release; the full history is in the changelog</p>
+      <p class="inst-desc">The latest release; the full history is in the changelog</p>
     </div>
 
     {/* Latest release, always visible. */}
-    <ul class="mt-12 mx-auto max-w-5xl divide-y divide-gray-200 dark:divide-gray-800 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden bg-white dark:bg-gray-900" role="list">
+    <ul class="mt-10 divide-y divide-gray-300 border-y border-gray-300 dark:divide-gray-700 dark:border-gray-700" role="list">
       <UpdateRow u={latest} />
     </ul>
 
     {earlier.length > 0 && (
-      <p class="mt-4 text-center">
+      <p class="mt-5">
         <a
           href="/changelog/"
-          class="inline-flex items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-5 py-3 text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/50"
+          class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline dark:text-blue-400"
         >
-          <Icon name="fa6-solid:clock-rotate-left" class="text-gray-400" aria-hidden="true" />
           Full release history ({earlier.length} earlier releases)
-          <Icon name="fa6-solid:arrow-right" class="text-gray-400" aria-hidden="true" />
+          <Icon name="fa6-solid:arrow-right" class="text-xs" aria-hidden="true" />
         </a>
       </p>
     )}

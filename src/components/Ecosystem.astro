@@ -16,7 +16,6 @@ import { Icon } from 'astro-icon/components';
 const projects = [
   {
     href: 'https://agent.certmate.org',
-    icon: 'fa6-solid:comments',
     title: 'CertMate Agent',
     tagline: 'Conversational control plane',
     body:
@@ -25,7 +24,6 @@ const projects = [
   },
   {
     href: 'https://tools.certmate.org',
-    icon: 'fa6-solid:toolbox',
     title: 'CertMate Tools',
     tagline: 'Privacy-first online utilities',
     body:
@@ -34,7 +32,6 @@ const projects = [
   },
   {
     href: 'https://pypi.org/project/certmate-cli/',
-    icon: 'fa6-solid:terminal',
     title: 'CertMate SDK + CLI',
     tagline: 'Python & terminal clients',
     body:
@@ -44,33 +41,27 @@ const projects = [
 ];
 ---
 
-<section id="ecosystem" class="border-b border-gray-200 py-20 dark:border-gray-800" aria-labelledby="ecosystem-title">
+<section id="ecosystem" class="inst-section" aria-labelledby="ecosystem-title">
   <div class="container-x">
-    <div class="mx-auto max-w-2xl text-center">
-      <h2 id="ecosystem-title" class="section-title">
+    <div class="inst-head">
+      <h2 id="ecosystem-title" class="inst-title">
         Ecosystem
       </h2>
-      <p class="section-description">
+      <p class="inst-desc">
         Sister projects and first-party clients under the CertMate umbrella.
         This section links where each one lives and its source.
       </p>
     </div>
 
-    <ul class="mt-12 mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+    <ul class="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
       {
         projects.map((p) => (
-          <li role="listitem" class="card flex flex-col gap-3">
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 text-primary dark:bg-blue-900/30 dark:text-blue-300"
-              aria-hidden="true"
-            >
-              <Icon name={p.icon} />
-            </div>
+          <li role="listitem" class="inst-item">
             <div>
               <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
                 {p.title}
               </h3>
-              <p class="text-xs font-medium uppercase tracking-wide text-primary">
+              <p class="inst-kicker mt-1">
                 {p.tagline}
               </p>
             </div>
@@ -80,7 +71,7 @@ const projects = [
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary hover:underline"
+                class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary hover:underline dark:text-blue-400"
               >
                 Open {p.href.replace('https://', '')}
                 <Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.65rem]" aria-hidden="true" />

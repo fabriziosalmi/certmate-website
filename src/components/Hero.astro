@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { VERSION, PROVIDER_COUNT, CA_COUNT, STORAGE_BACKEND_COUNT } from '~/data/site';
 
 // Hero leads with substance, not adjectives: what CertMate is, and the one
@@ -16,39 +15,21 @@ import { VERSION, PROVIDER_COUNT, CA_COUNT, STORAGE_BACKEND_COUNT } from '~/data
 // schematic examples, not a captured run.
 ---
 
-<section
-  class="relative overflow-hidden border-b border-gray-200 dark:border-gray-800"
-  aria-labelledby="hero-title"
->
-  <!-- Soft background so the rest of the page can stay white/dark cleanly. -->
-  <div
-    class="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.08),_transparent_60%)] dark:bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.15),_transparent_60%)]"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div class="container-x grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:py-24">
-    <div>
-      <div
-        class="badge bg-blue-50 text-primary ring-1 ring-inset ring-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:ring-blue-800"
-      >
-        <Icon name="fa6-solid:certificate" aria-hidden="true" />
+<section aria-labelledby="hero-title">
+  <div class="container-x grid items-center gap-12 pb-6 pt-14 sm:pt-20 lg:grid-cols-2 lg:gap-14 lg:pb-10 lg:pt-24">
+    <div class="min-w-0">
+      <div class="inst-kicker">
         <span>v{VERSION} · MIT licensed · {PROVIDER_COUNT} DNS providers · OIDC/SSO</span>
       </div>
 
       <h1
         id="hero-title"
-        class="mt-5 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl"
+        class="mt-5 text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-gray-900 dark:text-white sm:text-6xl"
       >
-        Ready for <span class="gradient-text">47&#8209;day certificates.</span>
+        Ready for 47&#8209;day certificates.
       </h1>
 
-      <p class="mt-5 max-w-xl text-lg text-gray-600 dark:text-gray-300">
+      <p class="mt-6 max-w-2xl text-lg text-gray-700 dark:text-gray-300">
         The self-hosted control plane for your TLS certificates.
         CertMate issues and renews certificates across {PROVIDER_COUNT} DNS
         providers, finds the ones you did not issue, keeps one inventory of what
@@ -57,18 +38,18 @@ import { VERSION, PROVIDER_COUNT, CA_COUNT, STORAGE_BACKEND_COUNT } from '~/data
         trail. MIT-licensed and on your infrastructure: your keys never leave it.
       </p>
 
-      <div class="mt-8 grid grid-cols-3 gap-4 sm:gap-6">
-        <div>
-          <div class="text-3xl font-bold text-primary sm:text-4xl">{PROVIDER_COUNT}</div>
+      <div class="mt-10 grid grid-cols-3 border-y border-gray-300 dark:border-gray-700">
+        <div class="py-4 pr-3">
+          <div class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">{PROVIDER_COUNT}</div>
           <div class="mt-1 text-sm text-gray-600 dark:text-gray-400">DNS Providers</div>
         </div>
-        <div>
-          <div class="text-3xl font-bold text-primary sm:text-4xl">{CA_COUNT + STORAGE_BACKEND_COUNT}</div>
+        <div class="border-l border-gray-300 py-4 pl-3 pr-3 dark:border-gray-700 sm:pl-5">
+          <div class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">{CA_COUNT + STORAGE_BACKEND_COUNT}</div>
           <div class="mt-1 text-sm text-gray-600 dark:text-gray-400">CA &amp; Storage Backends</div>
         </div>
-        <div>
-          <div class="flex items-center gap-2 text-3xl font-bold text-primary sm:text-4xl">
-            1.2k+ <Icon name="fa6-solid:star" class="text-xl text-yellow-500 sm:text-2xl" aria-hidden="true" />
+        <div class="border-l border-gray-300 py-4 pl-3 dark:border-gray-700 sm:pl-5">
+          <div class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+            1.2k+
           </div>
           <div class="mt-1 text-sm text-gray-600 dark:text-gray-400">GitHub Stars</div>
         </div>
@@ -78,17 +59,15 @@ import { VERSION, PROVIDER_COUNT, CA_COUNT, STORAGE_BACKEND_COUNT } from '~/data
          wrapped onto two rows, with nothing to say which came first; GitHub
          and the security page are a header link and a text link. */}
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#installation" class="btn btn-primary">
-          <Icon name="fa6-solid:rocket" aria-hidden="true" />
+        <a href="#installation" class="inst-btn inst-btn-primary">
           Get started
         </a>
         <a
           href="https://demo.certmate.org"
-          class="btn btn-secondary"
+          class="inst-btn inst-btn-secondary"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Icon name="fa6-solid:play" aria-hidden="true" />
           Live demo
           <span class="sr-only">(opens in new tab)</span>
         </a>
@@ -96,9 +75,9 @@ import { VERSION, PROVIDER_COUNT, CA_COUNT, STORAGE_BACKEND_COUNT } from '~/data
 
       <p class="mt-4 text-sm text-gray-600 dark:text-gray-400">
         Demo login
-        <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-gray-800 dark:bg-gray-800 dark:text-gray-200">demo</code>
+        <code class="bg-gray-100 px-1.5 py-0.5 font-mono text-gray-800 dark:bg-gray-800 dark:text-gray-200">demo</code>
         /
-        <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-gray-800 dark:bg-gray-800 dark:text-gray-200">demodemo123!</code>
+        <code class="bg-gray-100 px-1.5 py-0.5 font-mono text-gray-800 dark:bg-gray-800 dark:text-gray-200">demodemo123!</code>
         &middot; resets hourly &middot; a shared sandbox &mdash; please don&rsquo;t enter real credentials.
       </p>
       <p class="mt-2 text-sm">
@@ -113,15 +92,12 @@ import { VERSION, PROVIDER_COUNT, CA_COUNT, STORAGE_BACKEND_COUNT } from '~/data
        1024px up. The output lines are schematic examples, not a
        captured run — presented as an example, never as live product output. */}
     <div
-      class="overflow-hidden rounded-xl border border-gray-200 bg-gray-950 shadow-2xl dark:border-gray-800"
+      class="inst-code min-w-0"
       role="img"
       aria-label="Example certmate-cli session: install the CLI, issue a certificate, verify the audit trail, and check instance health."
     >
-      <div class="flex items-center gap-2 border-b border-gray-800 bg-gray-900 px-4 py-2.5">
-        <span class="h-3 w-3 rounded-full bg-red-500" aria-hidden="true"></span>
-        <span class="h-3 w-3 rounded-full bg-yellow-500" aria-hidden="true"></span>
-        <span class="h-3 w-3 rounded-full bg-green-500" aria-hidden="true"></span>
-        <span class="ml-3 text-xs font-medium text-gray-400">certmate-cli &mdash; illustrative</span>
+      <div class="inst-code-header">
+        <span>certmate-cli &mdash; illustrative</span>
       </div>
       <pre class="whitespace-pre-wrap p-4 text-xs leading-relaxed text-gray-100 font-mono xl:text-sm"><code><span class="text-emerald-400">$</span> <span class="text-gray-100">pip install certmate-cli</span>
 <span class="text-emerald-400">$</span> <span class="text-gray-100">export CERTMATE_URL=https://certmate.example.com</span>
@@ -130,7 +106,7 @@ import { VERSION, PROVIDER_COUNT, CA_COUNT, STORAGE_BACKEND_COUNT } from '~/data
 <span class="text-emerald-400">$</span> <span class="text-gray-100">certmate audit verify</span>
 <span class="text-gray-400">PASS  chain intact · Ed25519 checkpoint verified</span>
 <span class="text-emerald-400">$</span> <span class="text-gray-100">certmate health</span>
-<span class="text-gray-400">ok  storage=local  scheduler=running</span><span class="animate-pulse">_</span></code></pre>
+<span class="text-gray-400">ok  storage=local  scheduler=running</span><span>_</span></code></pre>
     </div>
   </div>
 </section>
