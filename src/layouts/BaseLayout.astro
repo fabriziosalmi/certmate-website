@@ -3,6 +3,7 @@ import '~/styles/global.css';
 import { VERSION, PROVIDER_COUNT, GITHUB } from '~/data/site';
 import { ogImageFor } from '~/lib/og';
 import { LANG_INIT } from '~/lib/language';
+import { OUTBOUND_INIT } from '~/lib/outbound';
 
 interface Alternate {
   hreflang: string; // 'en' | 'it' | 'x-default'
@@ -150,6 +151,9 @@ const ldJson = {
       data-website-id="59fcc70c-b98f-4161-ab41-c22ac4d033a1"
       data-domains="www.certmate.org"
     ></script>
+    <!-- Clicks out to the GitHub repository and the demo, as Umami events
+         (src/lib/outbound.ts, described on /privacy/). -->
+    <script is:inline set:html={OUTBOUND_INIT}></script>
 
     <!-- Per-page <head> extras (extra structured data, etc.) -->
     <slot name="head" />

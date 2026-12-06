@@ -4,8 +4,8 @@ import Navbar from '~/components/Navbar.astro';
 import Footer from '~/components/Footer.astro';
 
 // Privacy & legal notice. certmate.org is a static marketing site: no
-// cookies, no third-party embeds, cookieless page-view counts from the
-// publisher's own Umami instance. Served by GitHub Pages behind Cloudflare. The only device storage is the
+// cookies, no third-party embeds, cookieless page-view counts and outbound-click events (GitHub, demo)
+// from the publisher's own Umami instance. Served by GitHub Pages behind Cloudflare. The only device storage is the
 // reader's chosen theme and language (functional, set from the footer). Bilingual EN/IT: the Italian version
 // is the legally relevant one for an EU (Italian) controller.
 const title = 'Privacy & legal · CertMate';
@@ -63,8 +63,13 @@ const kicker =
             and browser language. From your IP address the server derives the
             country, region and city, and a session identifier computed with a
             one-way hash. <strong>The IP address itself is not stored.</strong>
-            The data is not combined with other sources and is used only to see
-            which pages are read and where readers come from. Legal basis:
+            When you follow a link to a CertMate repository on GitHub or to the
+            live demo, the script also sends that click as an event: which of
+            the two (<code>github</code> or <code>demo</code>), where the link
+            was on the page (header, page or footer) and, for GitHub, the path
+            it points to. The data is not combined with other sources and is
+            used only to see which pages are read, where readers come from and
+            how many go on to the project. Legal basis:
             legitimate interest (Art. 6(1)(f) GDPR).
           </li>
           <li><strong>No tracking pixels, no advertising.</strong></li>
@@ -153,9 +158,14 @@ const kicker =
             dispositivo, dimensione dello schermo e lingua del browser.
             Dall'indirizzo IP il server ricava paese, regione e città, e un
             identificativo di sessione calcolato con un hash non reversibile.
-            <strong>L'indirizzo IP non viene conservato.</strong> I dati non sono
-            incrociati con altre fonti e servono solo a capire quali pagine
-            vengono lette e da dove arrivano i lettori. Base giuridica:
+            <strong>L'indirizzo IP non viene conservato.</strong> Quando segui un
+            link a un repository di CertMate su GitHub o alla demo, lo script invia
+            anche quel clic come evento: quale dei due (<code>github</code> o
+            <code>demo</code>), dove si trovava il link nella pagina (intestazione,
+            pagina o footer) e, per GitHub, il percorso a cui punta. I dati non
+            sono incrociati con altre fonti e servono solo a capire quali pagine
+            vengono lette, da dove arrivano i lettori e quanti proseguono verso
+            il progetto. Base giuridica:
             legittimo interesse (art. 6(1)(f) GDPR). Le statistiche restano
             sull'istanza finché non vengono cancellate; i backup del database
             sono conservati 14 giorni.

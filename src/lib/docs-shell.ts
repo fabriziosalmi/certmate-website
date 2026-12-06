@@ -19,6 +19,7 @@
 import solid from '@iconify-json/fa6-solid/icons.json';
 import brands from '@iconify-json/fa6-brands/icons.json';
 import { LANG_CHOICE_ATTR, LANG_INIT } from './language';
+import { OUTBOUND_INIT } from './outbound';
 import {
   FOOTER_BLURB,
   FOOTER_COLUMNS,
@@ -358,7 +359,7 @@ export function applyShell(
   let out = inlineFontAwesome(html, opts.source);
   out = swap(out, /<!-- SITE_HEADER:[^>]*-->/, renderHeader(opts), 'SITE_HEADER');
   out = swap(out, /<!-- SITE_FOOTER:[^>]*-->/, renderFooter(opts), 'SITE_FOOTER');
-  out = swap(out, /<\/head>/, `    <script>${LANG_INIT}</script>\n    ${THEME_INIT}\n    ${ANALYTICS}\n</head>`, '</head>');
+  out = swap(out, /<\/head>/, `    <script>${LANG_INIT}</script>\n    ${THEME_INIT}\n    ${ANALYTICS}\n    <script>${OUTBOUND_INIT}</script>\n</head>`, '</head>');
   out = swap(out, /<\/body>/, `    <script src="/docs/shell.js" defer></script>\n</body>`, '</body>');
   out = addToc(out, opts.locale);
   const pager = renderPager(opts.locale, opts.prev, opts.next);
