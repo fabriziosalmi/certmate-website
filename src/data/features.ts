@@ -13,6 +13,8 @@ export interface Feature {
   icon: string;
   title: string;
   body: string;
+  /** A page of this site that says more, when there is one. */
+  link?: { href: string; label: string };
 }
 
 export const features: Feature[] = [
@@ -74,6 +76,13 @@ export const features: Feature[] = [
     title: 'ACME Server',
     body:
       "Be the ACME CA for your internal names and IPv4 addresses: certbot, lego, acme.sh and cert-manager get 45-day certificates from a root of CertMate's own, over http-01, dns-01 or tls-alpn-01, with renewal suggested through ARI. EAB keys say which names and networks each client may order. Off by default.",
+  },
+  {
+    icon: 'fa6-solid:atom',
+    title: 'Post-Quantum Cryptography',
+    body:
+      "In the Docker image, outbound TLS offers hybrid ML-KEM key exchange, which the Cloudflare API negotiates. The ACME server and the client certificate CA can sign with ML-DSA for your private PKI, and the inventory calls a certificate quantum-safe only when its key and its signature both are. Public certificates stay classical until a public CA issues ML-DSA.",
+    link: { href: '/post-quantum/', label: 'What is post-quantum today' },
   },
   {
     icon: 'fa6-solid:clone',
