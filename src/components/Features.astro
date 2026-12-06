@@ -24,6 +24,11 @@ import { Icon } from 'astro-icon/components';
             </div>
             <h3 class="text-base font-semibold text-gray-900 dark:text-white">{f.title}</h3>
             <p class="text-sm text-gray-600 dark:text-gray-300">{f.body}</p>
+            {f.link && (
+              <a href={f.link.href} class="mt-auto text-sm font-semibold text-primary hover:underline">
+                {f.link.label}
+              </a>
+            )}
           </li>
         ))
       }

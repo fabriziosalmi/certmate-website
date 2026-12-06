@@ -235,6 +235,20 @@ export const DOC_PAGES: DocPage[] = [
       icon: 'fas fa-server',
     },
   },
+  {
+    slug: 'post-quantum',
+    title: 'Post-Quantum Cryptography - CertMate Documentation',
+    description:
+      'What CertMate does with post-quantum cryptography today: hybrid ML-KEM key exchange, ML-DSA on its own CAs, ' +
+      'and a report that names quantum-safe certificates.',
+    hero: {
+      heading: 'Post-Quantum Cryptography',
+      subtitle:
+        'Key exchange, certificates and inventory: what is post-quantum in CertMate today, ' +
+        'and the test or measurement each statement rests on.',
+      icon: 'fas fa-atom',
+    },
+  },
 ];
 
 /**
@@ -458,6 +472,12 @@ export const DOC_CARDS: Record<string, DocCard> = {
     icon: 'fa6-solid:server',
     tone: 'security',
   },
+  'post-quantum': {
+    name: 'Post-Quantum Cryptography',
+    blurb: 'Hybrid ML-KEM key exchange, ML-DSA on CertMate\'s own CAs, and which certificates are quantum-safe',
+    icon: 'fa6-solid:atom',
+    tone: 'security',
+  },
   'notifications': {
     name: 'Notifications',
     blurb: 'Email, Slack, Discord, Telegram, ntfy, Gotify and webhook alerts; weekly digest',
@@ -509,7 +529,7 @@ export const DOC_GROUPS: { title: string; slugs: string[] }[] = [
       'troubleshooting',
     ],
   },
-  { title: 'Security and access', slugs: ['security', 'sso', 'compliance'] },
+  { title: 'Security and access', slugs: ['security', 'sso', 'compliance', 'post-quantum'] },
   { title: 'Integrations', slugs: ['api-reference', 'cli-sdk', 'webhooks', 'deploy-hooks', 'mcp-server'] },
   { title: 'Contributing', slugs: ['contributing'] },
 ];

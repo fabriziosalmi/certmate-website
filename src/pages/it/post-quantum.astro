@@ -1,0 +1,137 @@
+---
+import DocLayout from '~/layouts/DocLayout.astro';
+
+// The Italian version of src/pages/post-quantum.astro. Every statement comes
+// from docs/post-quantum.md in the application or from the v2.61.0 release
+// notes; when the English page changes, this one changes with it.
+const path = '/post-quantum';
+const title = 'Crittografia post-quantum';
+const headTitle = 'TLS post-quantum: scambio di chiavi ML-KEM e certificati ML-DSA';
+const description =
+  'Scambio di chiavi ibrido ML-KEM sul TLS in uscita, root ML-DSA per un server ACME self-hosted e per la CA dei client, e quali certificati sono quantum-safe.';
+const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.61.0';
+---
+
+<DocLayout lang="it" path={path} title={title} headTitle={headTitle} description={description} product>
+  <h1>Crittografia post-quantum in CertMate</h1>
+  <p class="lead">
+    Cosa fa oggi CertMate con la crittografia post-quantum, in tre punti: lo scambio di chiavi
+    sulle sue connessioni TLS, le firme dei certificati emessi dalle sue CA e l'inventario dei
+    certificati che hai in produzione. E cosa non fa: nessuna CA pubblica emette ancora un
+    certificato post-quantum.
+  </p>
+
+  <div class="not-prose my-8 overflow-x-auto">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border-b border-gray-300 px-3 py-2 text-left dark:border-gray-600"></th>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">Oggi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Scambio di chiavi sul TLS in uscita di CertMate</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Ibrido <code>X25519MLKEM768</code> offerto, nell'immagine Docker</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Certificati pubblici</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Classici: RSA o ECDSA, ECDSA P-256 di default</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Le CA di CertMate (server ACME, certificati client)</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">RSA 4096 di default; ML-DSA-44, 65 o 87 se lo scegli</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Inventario</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Quantum-safe solo se chiave e firma sono entrambe ML-DSA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="key-exchange">Scambio di chiavi: ML-KEM ibrido sulle connessioni di CertMate</h2>
+  <p>
+    Lo scambio di chiavi protegge ciò che passa su una connessione TLS da chi la registra oggi per
+    decifrarla domani con un computer quantistico. L'immagine Docker contiene OpenSSL 3.5, che
+    offre di default il gruppo ibrido <code>X25519MLKEM768</code> (RFC 10024). Una connessione che
+    CertMate apre con il modulo <code>ssl</code> di Python e un contesto di default lo offre, e lo
+    stesso vale per le richieste di certbot alla CA. Ogni build dell'immagine verifica che il gruppo
+    sia offerto.
+  </p>
+  <p>
+    Il gruppo lo sceglie il server. Misurato dall'immagine 2.60.1 il 7 novembre e il 4 dicembre
+    2026: <code>api.cloudflare.com</code> ha negoziato <code>X25519MLKEM768</code>; la directory
+    ACME di Let's Encrypt non lo offriva e ha negoziato <code>X25519</code>.
+  </p>
+  <p>
+    Installato da sorgente, CertMate usa l'OpenSSL dell'host, e offre il gruppo ibrido solo con
+    OpenSSL 3.5 o successivo; <code>GET /api/diagnostics/snapshot</code> riporta la versione.
+    L'interfaccia web e l'API stanno dietro il tuo reverse proxy: lì lo scambio di chiavi lo offre
+    il proxy.
+  </p>
+
+  <h2 id="certificates">Certificati: ML-DSA sulle CA di CertMate</h2>
+  <p>
+    Una firma dimostra chi è il server. Non protegge il traffico registrato, quindi è meno urgente
+    dello scambio di chiavi, e sul web pubblico non è ancora possibile.
+  </p>
+  <h3>I certificati pubblici restano classici</h3>
+  <p>
+    CertMate li emette con certbot, che offre chiavi RSA ed ECDSA; se non scegli il tipo di chiave,
+    il certificato è ECDSA P-256. I Baseline Requirements del CA/Browser Forum (versione 2.3.2)
+    ammettono nei certificati TLS pubblici solo chiavi RSA ed ECDSA. La bozza del programma di Chrome
+    per le root resistenti ai computer quantistici ammette solo i Merkle Tree Certificates, e Let's
+    Encrypt punta a renderli disponibili a tutti all'inizio di febbraio 2027, senza una data
+    garantita. CertMate offrirà i Merkle Tree Certificates quando certbot li supporterà.
+  </p>
+  <h3>Il server ACME può avere una root ML-DSA</h3>
+  <p>
+    Il server ACME di CertMate emette certificati per nomi e indirizzi interni da una root propria.
+    La root è RSA 4096 di default, e può essere ML-DSA-44, ML-DSA-65 o ML-DSA-87, oppure ECDSA P-256
+    o P-384, scelta con <code>CERTMATE_ACME_CA_KEY_ALGORITHM</code> quando viene creata. Una root che
+    esiste già mantiene la sua chiave. Una CSR inviata al server ACME può contenere una chiave
+    ML-DSA, sotto qualunque root.
+  </p>
+  <p>
+    Misurato con una root ML-DSA-65: certbot 5.8.0 ottiene il certificato per una chiave ML-DSA
+    portata in una CSR (<code>--csr</code>); lego 5.5.2 riceve il certificato e non riesce a
+    leggerlo; acme.sh 3.1.5 rifiuta la CSR. Con una chiave generata da loro, certbot ottiene il suo
+    certificato, e lego e acme.sh ottengono, rinnovano e revocano i loro. I dettagli sono nella
+    <a href="/docs/acme-server.html#post-quantum-certificates">documentazione del server ACME</a>
+    (in inglese).
+  </p>
+  <h3>La CA dei certificati client può avere una root ML-DSA</h3>
+  <p>
+    Per il TLS mutuo, la CA dei certificati client può essere creata con una root ML-DSA-44, 65 o 87
+    (<code>CERTMATE_CLIENT_CA_KEY_ALGORITHM</code>, oppure <code>key_algorithm</code> in un reset).
+    Con quella chiave firma i certificati e la CRL. Un dispositivo che genera la propria chiave
+    ML-DSA e invia una CSR riceve un certificato client: sotto una CA ML-DSA, entrambe le firme lato
+    client sono ML-DSA, quella della CA sul certificato e quella del dispositivo nell'handshake.
+    CertMate non genera ancora chiavi ML-DSA da sé, perché il formato PKCS#12 del download
+    <code>.pfx</code> non le accetta nella libreria che usa. Ogni build dell'immagine esegue due
+    handshake mTLS contro una CA ML-DSA.
+  </p>
+  <p>
+    Chi verifica questi certificati deve conoscere ML-DSA: OpenSSL 3.5 o successivo lo conosce, i
+    browser no. Serve per la PKI privata: servizi che parlano tra loro e dispositivi che controlli.
+  </p>
+
+  <h2 id="inventory">Inventario: quali certificati sono quantum-safe</h2>
+  <p>
+    Il report di prontezza crittografica classifica ogni certificato che CertMate gestisce o ha
+    scoperto. Le chiavi RSA, ECDSA ed EdDSA sono vulnerabili ai computer quantistici: NIST IR 8547
+    le depreca dopo il 2030 e le vieta dopo il 2035. Chiavi e firme ML-DSA sono post-quantum. Un
+    certificato è quantum-safe solo se la sua chiave e la firma che porta sono entrambe ML-DSA: una
+    chiave ML-DSA sotto una CA classica, o una chiave classica sotto una CA ML-DSA, risulta
+    vulnerabile, e il report dice quale parte è classica. Un algoritmo che il report non riconosce è
+    contato a parte, mai come quantum-safe.
+  </p>
+
+  <h2 id="read-more">Per approfondire</h2>
+  <ul>
+    <li><a href="/docs/post-quantum.html">Post-quantum cryptography</a> (in inglese): ogni affermazione con il test o la misura su cui si basa, e le fonti.</li>
+    <li><a href="/docs/acme-server.html#post-quantum-certificates">Server ACME: certificati post-quantum</a> (in inglese), con i client misurati.</li>
+    <li><a href={release}>Le note della release v2.61.0 di CertMate</a>, che ha portato ML-DSA in entrambe le CA.</li>
+  </ul>
+</DocLayout>
