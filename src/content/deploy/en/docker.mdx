@@ -1,7 +1,7 @@
 ---
 title: "Deploy TLS certificates with Docker"
 platform: "Docker"
-description: "How to provide and auto-renew TLS certificates for containerized apps with Docker — volume mounts, reverse proxies, and avoiding stale certs on restart."
+description: "How to provide and auto-renew TLS certificates for containerized apps with Docker: volume mounts, reverse proxies, and avoiding stale certs on restart."
 summary: "Get trusted TLS into your containers: mount the certificate, terminate TLS at a reverse proxy, and renew without rebuilding images or shipping keys inside them."
 icon: "fa6-brands:docker"
 order: 2
@@ -10,11 +10,11 @@ updated: "2026-09-24"
 
 ## The principle: keep certificates out of the image
 
-Never bake certificates or private keys into a Docker image — they rotate far
+Never bake certificates or private keys into a Docker image: they rotate far
 more often than your code, and a key in a layer is a key in your registry.
 Instead, **mount** them at runtime and terminate TLS at the edge.
 
-## Option A — terminate TLS at a reverse proxy
+## Option A: terminate TLS at a reverse proxy
 
 Run a TLS-terminating reverse proxy (Nginx, Caddy, Traefik) in front of your
 app container and mount the certificate into the proxy:
@@ -40,7 +40,7 @@ services:
 The proxy config points at `/certs/fullchain.pem` and `/certs/privkey.pem`. The
 app container never sees the key.
 
-## Option B — mount certs straight into the app
+## Option B: mount certs straight into the app
 
 If the app terminates TLS itself, mount the directory read-only:
 
@@ -54,7 +54,7 @@ docker run -d \
 
 ## Renewal: reload the container, don't rebuild
 
-When the certificate renews on the host, the mounted files update — but a
+When the certificate renews on the host, the mounted files update, but a
 long-running proxy may still hold the old cert in memory. Reload (not rebuild)
 the container:
 
@@ -72,7 +72,7 @@ echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/
 ## Do it the hands-off way
 
 You can run CertMate itself as a container (`docker run` / compose) to issue and
-renew certificates across every DNS provider it supports — no keys in images,
+renew certificates across every DNS provider it supports: no keys in images,
 managed from a UI or REST API. Its deploy hooks run inside the CertMate
 container, which carries `sh`, `bash`, `curl` and `openssl` and not the
 `docker` CLI, so a hook cannot `docker exec` into the proxy. To reload the proxy

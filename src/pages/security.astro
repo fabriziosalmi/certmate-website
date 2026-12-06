@@ -12,7 +12,7 @@ import { GITHUB, SECURITY_URL, NEW_ADVISORY_URL, releaseTag } from '~/data/site'
 // independently verifiable", never "tamper-proof", "immutable" or
 // "blockchain"; "evidence artifacts", never "compliant" or "certified".
 
-const title = 'Security & trust — CertMate';
+const title = 'Security & trust · CertMate';
 const description =
   'How CertMate handles vulnerability reports, how its audit trail is verified off the box, how releases are gated on a real certificate, and its dependency risk.';
 const canonical = 'https://www.certmate.org/security/';
@@ -44,7 +44,7 @@ const disclosureRows = [
           CertMate handles TLS private keys, ACME account credentials and DNS
           provider tokens. This page states exactly how we take reports, what
           the audit trail proves (and what it does not), how a release is gated,
-          and where our dependency risk sits &mdash; with the receipts.
+          and where our dependency risk sits, with the receipts.
         </p>
         </div>
       </div>
@@ -59,7 +59,7 @@ const disclosureRows = [
           </h2>
           <p class="section-description">
             Please <strong>do not open a public GitHub issue or pull request for a
-            security report</strong> &mdash; public disclosure before a fix puts every
+            security report</strong>: public disclosure before a fix puts every
             operator at risk. The preferred channel is GitHub Private Vulnerability
             Reporting: it keeps the report private, gives both sides a durable
             record, and the published advisory becomes the CVE record once a fix
@@ -101,8 +101,8 @@ const disclosureRows = [
             An audit trail you can verify off the box
           </h2>
           <p class="section-description">
-            Every certificate-lifecycle action &mdash; create, renew, reissue, deploy,
-            auto-renew toggle, and unattended scheduled renewals &mdash; is appended to a
+            Every certificate-lifecycle action (create, renew, reissue, deploy,
+            auto-renew toggle, and unattended scheduled renewals) is appended to a
             SHA-256 hash chain, attributed to who or what acted (human, API token
             or AI agent) and what triggered it. The instance signs the chain head
             with an Ed25519 key every 100 entries and again on a clean shutdown,
@@ -114,7 +114,7 @@ const disclosureRows = [
             A standalone verifier recomputes the chain with nothing but the Python
             standard library, and checks the signature of an export with the
             <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800">cryptography</code>
-            package &mdash; run it against the live chain, or hand
+            package: run it against the live chain, or hand
             an auditor the signed bundle and your public key and let them verify it on
             their own machine, without ever running or reaching your instance.
           </p>
@@ -144,7 +144,7 @@ const disclosureRows = [
               signs the tail, but after a crash, a SIGKILL or a power loss the entries
               written since the last signed checkpoint can still be dropped until the
               next checkpoint seals them. Fully binding the operator requires shipping the
-              signed checkpoints to an external append-only sink &mdash; opt-in external
+              signed checkpoints to an external append-only sink: opt-in external
               anchoring, which is planned and not yet shipped. We would rather you know
               that than over-read the guarantee.
             </p>
@@ -162,7 +162,7 @@ const disclosureRows = [
           </h2>
           <p class="section-description">
             No release publishes until it has issued a real certificate end-to-end
-            against Let&rsquo;s Encrypt <strong>staging</strong> (DNS-01 via Cloudflare) &mdash;
+            against Let&rsquo;s Encrypt <strong>staging</strong> (DNS-01 via Cloudflare),
             not a mock, an actual ACME order. The Docker Hub <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800">:latest</code>
             tag is published only by a version tag build, cut after that gate; a plain
             merge to main never ships <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800">:latest</code>.
@@ -183,8 +183,8 @@ const disclosureRows = [
           </h2>
           <p class="section-description">
             The project hunts its own bugs and shows its work. The v2.20.0 hardening
-            sweep and the v2.21.1 adversarial review &mdash; which found and fixed a
-            pre-existing critical OIDC/SSO auth bypass &mdash; are both in the public
+            sweep and the v2.21.1 adversarial review (which found and fixed a
+            pre-existing critical OIDC/SSO auth bypass) are both in the public
             release notes, not quietly patched. Continuous CodeQL and an OSSF Scorecard
             run against the repository; check them yourself:
           </p>
@@ -232,7 +232,7 @@ const disclosureRows = [
               chain and a reachability analysis: the vulnerable routine
               (<code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">PKCS7_verify()</code>) is present in the statically linked
               library but unreachable from any CertMate code path. The alert stays open
-              by choice until the certbot 5.x migration lands &mdash; tracked in public.
+              by choice until the certbot 5.x migration lands, tracked in public.
             </p>
             <p class="mt-4">
               {/* slopless-disable-next-line VBC-944 -- GITHUB is a build-time constant in src/data/site.ts */}

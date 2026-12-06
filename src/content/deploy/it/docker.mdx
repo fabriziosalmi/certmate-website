@@ -10,11 +10,11 @@ updated: "2026-09-24"
 
 ## Il principio: tieni i certificati fuori dall'immagine
 
-Non includere mai certificati o chiavi private in un'immagine Docker — ruotano
+Non includere mai certificati o chiavi private in un'immagine Docker: ruotano
 molto più spesso del codice, e una chiave in un layer è una chiave nel tuo
 registry. Montali invece a runtime e termina il TLS sull'edge.
 
-## Opzione A — termina il TLS su un reverse proxy
+## Opzione A: termina il TLS su un reverse proxy
 
 Metti un reverse proxy che termina il TLS (Nginx, Caddy, Traefik) davanti al
 container dell'app e monta il certificato nel proxy:
@@ -40,7 +40,7 @@ services:
 La config del proxy punta a `/certs/fullchain.pem` e `/certs/privkey.pem`. Il
 container dell'app non vede mai la chiave.
 
-## Opzione B — monta i certificati direttamente nell'app
+## Opzione B: monta i certificati direttamente nell'app
 
 Se l'app termina il TLS da sé, monta la cartella in sola lettura:
 
@@ -54,7 +54,7 @@ docker run -d \
 
 ## Rinnovo: ricarica il container, non ricostruirlo
 
-Quando il certificato si rinnova sull'host, i file montati si aggiornano — ma un
+Quando il certificato si rinnova sull'host, i file montati si aggiornano, ma un
 proxy a lunga esecuzione può tenere ancora in memoria il vecchio certificato.
 Ricarica (non ricostruire) il container:
 
@@ -72,7 +72,7 @@ echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/
 ## Il modo senza pensieri
 
 Puoi eseguire CertMate stesso come container (`docker run` / compose) per
-emettere e rinnovare certificati su ogni provider DNS supportato — nessuna
+emettere e rinnovare certificati su ogni provider DNS supportato: nessuna
 chiave nelle immagini, gestito da UI o API REST. I suoi deploy hook girano
 dentro il container di CertMate, che contiene `sh`, `bash`, `curl` e `openssl`
 e non la CLI `docker`, quindi un hook non può fare `docker exec` nel proxy. Per

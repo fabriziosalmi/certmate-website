@@ -16,7 +16,7 @@ Node.js solleva un `Error` con `code` uguale a `UNABLE_TO_VERIFY_LEAF_SIGNATURE`
 e con il messaggio con cui OpenSSL descrive questa condizione, *"unable to
 verify the first certificate"*. Da Node.js 24 in poi al messaggio si aggiunge
 un suggerimento: *"; if the root CA is installed locally, try running Node.js
-with --use-system-ca"*.
+with `--use-system-ca`"*.
 
 Il nome è preciso. OpenSSL ha provato a costruire la catena risalendo dal
 certificato del server e non è riuscito a fare nemmeno un passo: la catena che

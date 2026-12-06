@@ -1,7 +1,7 @@
 ---
 title: "Deploy TLS certificates on Kubernetes"
 platform: "Kubernetes"
-description: "How TLS certificates work on Kubernetes Ingress — the tls secret, when to use cert-manager in-cluster, and when an external manager like CertMate fits."
+description: "How TLS certificates work on Kubernetes Ingress: the tls secret, when to use cert-manager in-cluster, and when an external manager like CertMate fits."
 summary: "How Ingress TLS secrets actually work, why cert-manager is the in-cluster default, and where an external certificate manager fits for certs that live outside the cluster."
 icon: "fa6-solid:dharmachakra"
 order: 3
@@ -46,7 +46,7 @@ spec:
                   number: 80
 ```
 
-`tls.crt` must be the **full chain**, not the leaf — otherwise clients hit
+`tls.crt` must be the **full chain**, not the leaf, otherwise clients hit
 `NET::ERR_CERT_AUTHORITY_INVALID`.
 
 ## In-cluster: use cert-manager
@@ -58,8 +58,8 @@ purely in-cluster TLS.
 
 ## Loading a certificate issued elsewhere
 
-When the certificate is issued *outside* the cluster — by a central manager that
-also covers your VMs, load balancers and appliances — you load it as a Secret:
+When the certificate is issued *outside* the cluster (by a central manager that
+also covers your VMs, load balancers and appliances), you load it as a Secret:
 
 ```bash
 kubectl create secret tls example-tls \
@@ -73,7 +73,7 @@ automatically (some reload within seconds; a few need a pod restart).
 
 ## Where CertMate fits
 
-CertMate isn't a Kubernetes controller — for in-cluster-only TLS, cert-manager
+CertMate isn't a Kubernetes controller: for in-cluster-only TLS, cert-manager
 is the better fit. CertMate is for teams that need **one** control plane for
 certificates that span Kubernetes *and* everything outside it (edge LBs, VMs,
 bare metal). Its Kubernetes Secret deploy target writes the renewed

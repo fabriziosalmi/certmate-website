@@ -119,7 +119,7 @@ kubectl port-forward -n certmate svc/certmate 8000:8000`;
 // The CLI installs the first-party terminal client (certmate-cli, on PyPI) —
 // it drives an already-running instance over the REST API, it does not run
 // the server itself.
-const cli = `# certmate-cli — drive an existing CertMate instance from your terminal
+const cli = `# certmate-cli: drive an existing CertMate instance from your terminal
 pip install certmate-cli
 
 # Point it at your instance (env vars are preferred over --token, which
@@ -147,7 +147,7 @@ const tabs = [
     <div class="inst-head">
       <h2 id="installation-title" class="inst-title">Quick Installation</h2>
       <p class="inst-desc">
-        Single <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800">docker run</code> &mdash; the running container exposes the setup wizard on <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800">localhost:8000</code>, where you create the first admin. Compose, Python and Kubernetes paths below.
+        Single <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800">docker run</code>: the running container exposes the setup wizard on <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm dark:bg-gray-800">localhost:8000</code>, where you create the first admin. Compose, Python and Kubernetes paths below.
       </p>
     </div>
 
