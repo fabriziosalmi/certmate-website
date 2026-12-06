@@ -7,6 +7,18 @@
 (function () {
   'use strict';
 
+  // Language: the footer control records the reader's choice, which
+  // src/lib/language.ts follows before the first paint on every page.
+  document.querySelectorAll('[data-lang-choice]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      try {
+        localStorage.setItem('lang', link.getAttribute('data-lang-choice'));
+      } catch (_) {
+        // Storage blocked: the browser's language applies again on the next arrival.
+      }
+    });
+  });
+
   document.querySelectorAll('[data-theme-toggle]').forEach(function (toggle) {
     toggle.addEventListener('click', function () {
       var next = document.documentElement.classList.toggle('dark') ? 'dark' : 'light';

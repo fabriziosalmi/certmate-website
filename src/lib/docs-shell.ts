@@ -18,6 +18,7 @@
 
 import solid from '@iconify-json/fa6-solid/icons.json';
 import brands from '@iconify-json/fa6-brands/icons.json';
+import { LANG_CHOICE_ATTR, LANG_INIT } from './language';
 import {
   FOOTER_BLURB,
   FOOTER_COLUMNS,
@@ -214,7 +215,7 @@ export function renderFooter(opts: { locale: NavLocale; altHref?: string }): str
       <p>Built by ${credit(FOOTER_CREDITS.author)} and ${credit(FOOTER_CREDITS.contributors)}.</p>
     </div>
     <div class="site-footer-controls" role="group" aria-label="${t('language')}">
-      <a class="site-footer-control"${hrefAttr(altHref)} hreflang="${other}" lang="${other}">${svgIcon('fa6-solid:globe')}${other === 'it' ? 'Italiano' : 'English'}</a>
+      <a class="site-footer-control"${hrefAttr(altHref)} hreflang="${other}" lang="${other}" ${LANG_CHOICE_ATTR}="${other}">${svgIcon('fa6-solid:globe')}${other === 'it' ? 'Italiano' : 'English'}</a>
       <button class="site-footer-control" type="button" data-theme-toggle aria-label="${t('theme')}">${svgIcon('fa6-solid:moon', 'site-icon only-light')}<span class="only-light">${t('themeDark')}</span>${svgIcon('fa6-solid:sun', 'site-icon only-dark')}<span class="only-dark">${t('themeLight')}</span></button>
     </div>
   </div>
@@ -357,7 +358,7 @@ export function applyShell(
   let out = inlineFontAwesome(html, opts.source);
   out = swap(out, /<!-- SITE_HEADER:[^>]*-->/, renderHeader(opts), 'SITE_HEADER');
   out = swap(out, /<!-- SITE_FOOTER:[^>]*-->/, renderFooter(opts), 'SITE_FOOTER');
-  out = swap(out, /<\/head>/, `    ${THEME_INIT}\n    ${ANALYTICS}\n</head>`, '</head>');
+  out = swap(out, /<\/head>/, `    <script>${LANG_INIT}</script>\n    ${THEME_INIT}\n    ${ANALYTICS}\n</head>`, '</head>');
   out = swap(out, /<\/body>/, `    <script src="/docs/shell.js" defer></script>\n</body>`, '</body>');
   out = addToc(out, opts.locale);
   const pager = renderPager(opts.locale, opts.prev, opts.next);
