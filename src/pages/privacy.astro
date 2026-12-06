@@ -5,9 +5,9 @@ import Footer from '~/components/Footer.astro';
 
 // Privacy & legal notice. certmate.org is a static marketing site: no
 // cookies, no third-party embeds, cookieless page-view counts from the
-// publisher's own Umami instance. Served by GitHub Pages behind Cloudflare. The only device storage is the user's chosen
-// light/dark theme (functional). Bilingual EN/IT — the Italian version is
-// the legally relevant one for an EU (Italian) controller.
+// publisher's own Umami instance. Served by GitHub Pages behind Cloudflare. The only device storage is the
+// reader's chosen theme and language (functional, set from the footer). Bilingual EN/IT: the Italian version
+// is the legally relevant one for an EU (Italian) controller.
 const title = 'Privacy & legal · CertMate';
 const description =
   'How certmate.org handles data: no cookies, visit counts on a self-hosted Umami. Controller, processors (GitHub, Cloudflare) and your GDPR rights.';
@@ -32,7 +32,7 @@ const kicker =
           Privacy &amp; legal notice
         </h1>
         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-          Last updated: 27 November 2026 · certmate.org
+          Last updated: 6 December 2026 · certmate.org
         </p>
 
         <p class={kicker}>English</p>
@@ -73,11 +73,19 @@ const kicker =
 
         <h2 class={h2}>Cookies &amp; device storage</h2>
         <p class={p}>
-          This site sets <strong>no cookies</strong>. The only thing stored on
-          your device is your <strong>light/dark theme preference</strong>
-          (a single <code>localStorage</code> value), functional, set only
-          because you asked for it, never used to track you. No cookie-consent
-          banner is therefore required.
+          This site sets <strong>no cookies</strong>. The only things stored on
+          your device are two preferences, each a single <code>localStorage</code>
+          value and each set only when you use its control in the footer: your
+          <strong>light/dark theme</strong> (<code>theme</code>) and your
+          <strong>language</strong> (<code>lang</code>). Both are functional and
+          never used to track you. No cookie-consent banner is therefore required.
+        </p>
+        <p class={p}>
+          Until you choose a language, a reader whose browser's first language
+          is Italian and who arrives from another site is shown the Italian
+          version of the page, when there is one. That choice is made in your
+          browser, from its language setting and the referring page: nothing
+          is stored and nothing is sent.
         </p>
         <p class={p}>
           The statistics script stores nothing on your device. It only reads
@@ -158,11 +166,20 @@ const kicker =
 
         <h2 class={h2}>Cookie e memoria del dispositivo</h2>
         <p class={p}>
-          Il sito <strong>non imposta cookie</strong>. L'unica cosa memorizzata
-          sul dispositivo è la tua <strong>preferenza di tema</strong>
-          chiaro/scuro (un singolo valore in <code>localStorage</code>),
-          funzionale, impostata solo perché richiesta, mai usata per tracciarti.
-          Non è quindi richiesto alcun banner di consenso.
+          Il sito <strong>non imposta cookie</strong>. Le sole cose memorizzate
+          sul dispositivo sono due preferenze, ciascuna un singolo valore in
+          <code>localStorage</code> e ciascuna impostata solo quando usi il suo
+          comando nel footer: il <strong>tema</strong> chiaro/scuro
+          (<code>theme</code>) e la <strong>lingua</strong> (<code>lang</code>).
+          Sono funzionali e mai usate per tracciarti. Non è quindi richiesto
+          alcun banner di consenso.
+        </p>
+        <p class={p}>
+          Finché non scegli una lingua, a chi ha l'italiano come prima lingua
+          del browser e arriva da un altro sito viene mostrata la versione
+          italiana della pagina, se esiste. La scelta avviene nel tuo browser,
+          dalla sua impostazione di lingua e dalla pagina di provenienza: non
+          viene memorizzato né inviato nulla.
         </p>
         <p class={p}>
           Lo script delle statistiche non salva nulla sul dispositivo: legge
