@@ -2424,3 +2424,124 @@ html .doc-content .doc-toc-mobile .doc-toc-link { padding: 0.4rem 0; font-size: 
 .doc-code:hover .code-copy,
 .code-copy:focus-visible { opacity: 1; }
 @media (hover: none) { .code-copy { opacity: 1; } }
+
+/* ------------------------------------------------------------------------
+   The documentation pages take the site's institutional style, as the Astro
+   pages did in #113 and #114: flat surfaces, square corners, ruled heads,
+   one accent. These rules only override; the ones above still lay the pages
+   out. The pages' own <style> blocks draw their code blocks, notices and API
+   boxes through the --radius-* tokens, so zeroing the tokens squares them.
+   ------------------------------------------------------------------------ */
+:root {
+    --radius-sm: 0;
+    --radius: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --radius-3xl: 0;
+    --shadow-sm: none;
+    --shadow: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
+    --shell-bg: #ffffff;
+    --shell-border: #d1d5db;
+}
+html.dark {
+    --shell-bg: #030712;
+    --shell-border: #374151;
+}
+
+/* Header and footer, as Navbar.astro and Footer.astro draw them. */
+.site-nav { backdrop-filter: none; }
+.site-nav-link { border-radius: 0; text-underline-offset: 4px; }
+.site-nav-link:hover { background: none; text-decoration: underline; }
+.site-nav-control { border-radius: 0; }
+.site-footer {
+    border-top: 2px solid var(--shell-strong);
+    background: var(--shell-surface);
+}
+.site-footer h2 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--shell-muted);
+}
+.site-footer-social { border-radius: 0; }
+
+/* The page head: left-aligned on the column the page's text uses, under a
+   heavy rule, without the icon or the tinted band. */
+.docs-hero,
+html.dark .docs-hero {
+    padding: 2.5rem 0 0;
+    background: none;
+    text-align: left;
+}
+body:has(.doc-content) .docs-hero .container {
+    max-width: 42rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+body:has(.doc-content-wide) .docs-hero .container { max-width: 1100px; }
+.docs-title {
+    margin: 0 0 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--shell-strong);
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--shell-strong);
+}
+.docs-title i { display: none; }
+.docs-subtitle {
+    max-width: 40rem;
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--shell-muted);
+}
+.docs-hero #search { max-width: 40rem; margin: 1.5rem 0 0; }
+@media (min-width: 768px) {
+    .docs-title { font-size: 2.75rem; }
+}
+
+/* The documentation index: ruled groups and a ruled list of pages. */
+.docs-group-title {
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--shell-strong);
+    font-weight: 800;
+    color: var(--shell-strong);
+}
+.docs-grid { column-gap: 2rem; row-gap: 0; }
+.docs-card,
+html.dark .docs-card {
+    grid-template-columns: 1.75rem 1fr;
+    padding: 1rem 0 1.25rem;
+    border: 0;
+    border-top: 1px solid var(--shell-border);
+    background: none;
+}
+.docs-card:hover { box-shadow: none; }
+.docs-card:hover h3 { color: var(--shell-accent); text-decoration: underline; text-underline-offset: 3px; }
+.docs-card .docs-card-icon {
+    width: auto;
+    height: auto;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-top: 0.2rem;
+    background: none;
+    color: var(--shell-strong);
+    font-size: 1rem;
+}
+.docs-quick-links { background: none; }
+.docs-quick-links h2 { text-align: left; }
+.quick-links-grid { column-gap: 2rem; row-gap: 0; }
+.quick-link {
+    padding: 0.875rem 0;
+    border: 0;
+    border-top: 1px solid var(--shell-border);
+    background: none;
+}
+.quick-link:hover { background: none; color: var(--shell-accent); transform: none; }
