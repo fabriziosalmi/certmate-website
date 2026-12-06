@@ -2193,6 +2193,36 @@ html.dark .pagefind-ui {
 }
 html.dark .pagefind-ui input.pagefind-ui__search-input::placeholder { color: #9ca3af; }
 
+/* Pagefind's results, in the site's ruled, flat style (#search is the box on
+   the docs index and on the 404). The docs index puts the box in a centred
+   hero, which centred every sub-result; each result showed the page's first
+   image, which on every page is the site logo (the UI is now created with
+   showImages: false); and matched words had a yellow fill. Pagefind's own
+   selectors carry three classes, hence the id. */
+#search { text-align: left; }
+#search .pagefind-ui { --pagefind-ui-border-radius: 0; --pagefind-ui-font: inherit; }
+html:not(.dark) #search .pagefind-ui { --pagefind-ui-border: #d1d5db; }
+#search .pagefind-ui__result { gap: 0; padding: 1rem 0 1.25rem; }
+#search .pagefind-ui__result-inner { margin-top: 0; }
+#search .pagefind-ui__result-title { font-size: 1.0625rem; }
+#search .pagefind-ui__result-excerpt { min-width: 0; font-size: 0.875rem; line-height: 1.55; color: #4b5563; }
+#search .pagefind-ui__result-nested { margin-top: 0.5rem; padding: 0 0 0 0.875rem; border-left: 2px solid #e5e7eb; }
+#search .pagefind-ui__result-nested .pagefind-ui__result-link { font-size: 0.9375rem; }
+#search .pagefind-ui__result-nested .pagefind-ui__result-link::before { content: none; }
+#search mark {
+    background: none;
+    color: inherit;
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: #2563eb;
+    text-underline-offset: 2px;
+}
+#search .pagefind-ui__search-clear { border: 0; border-radius: 0; }
+html.dark #search .pagefind-ui__result-excerpt { color: #d1d5db; }
+html.dark #search .pagefind-ui__result-nested { border-left-color: #374151; }
+html.dark #search mark { text-decoration-color: #60a5fa; }
+
 /* Documentation index sections (renderDocsIndex in src/lib/docs-shell.ts). */
 .docs-section { padding: var(--spacing-12) 0 var(--spacing-16); }
 .docs-group + .docs-group { margin-top: var(--spacing-12); }
