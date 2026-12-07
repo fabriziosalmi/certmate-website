@@ -40,6 +40,17 @@ export interface UpdateCard {
 export const updates: UpdateCard[] = [
   {
     badge: 'feature',
+    badgeLabel: 'v2.63.0',
+    icon: 'fa6-solid:tag',
+    title: 'v2.63.0 - the crypto report leaves private CAs and superseded certificates out of Chrome\'s P-256 CA count',
+    description:
+      'v2.62.0 counted every chain with a P-256 CA key, so a private CA, which Chrome\'s rule does not reach, was counted as caught, and the printable report counted certificates already replaced. Measured on 2026-12-07 on CertMate\'s end-to-end bench, whose private step-ca root and intermediate are P-256: 22 of 22 certificates counted as caught, all from the private CA, and the printable page counted 334 certificates, 312 of them superseded. The API contract goes from 2.83 to 2.84; no field is removed.',
+    date: 'December 2026',
+    released: '2026-12-07',
+    href: releaseTag('v2.63.0'),
+  },
+  {
+    badge: 'feature',
     badgeLabel: 'v2.62.0',
     icon: 'fa6-solid:link',
     title: 'v2.62.0 - the crypto report names each certificate whose chain has a P-256 CA key, which Chrome blocks from 15 March 2027',
