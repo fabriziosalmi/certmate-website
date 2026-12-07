@@ -94,7 +94,7 @@ const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chr
     (<code>?format=csv</code> per la tabella per certificato).
   </p>
   <ul>
-    <li>Il campo <code>p256_ca_in_chain</code> di ogni certificato nomina i certificati di CA con chiave P-256 tra quelli visti per ultimi sopra di lui. Vale <code style="font-variant-ligatures: none">[]</code> quando nessuno è P-256, e <code>null</code> quando non è stato visto nessun certificato di CA: una catena che nessuno ha letto non viene data per pulita.</li>
+    <li>Il campo <code>p256_ca_in_chain</code> di ogni certificato nomina i certificati di CA con chiave P-256 tra quelli visti per ultimi sopra di lui. Vale <code>[]</code> quando nessuno è P-256, e <code>null</code> quando non è stato visto nessun certificato di CA: una catena che nessuno ha letto non viene data per pulita.</li>
     <li><code>chrome_p256_ca</code> conta i certificati colpiti, e <code>chrome_p256_ca_unknown</code> quelli senza catena vista, che il report non può giudicare. La pagina li mostra con una card, una colonna e una riga; il CSV ha una colonna <code>p256_ca_in_chain</code> che riporta i nomi, <code>none</code> o <code>no chain seen</code>.</li>
     <li>Per un certificato che CertMate gestisce, la catena è il <code>chain.pem</code> che conserva (o il <code>fullchain.pem</code> senza la foglia). Per uno scoperto, è la catena inviata dal server quando è stato sondato.</li>
   </ul>
