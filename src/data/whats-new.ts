@@ -40,18 +40,32 @@ export interface UpdateCard {
 export const updates: UpdateCard[] = [
   {
     badge: 'feature',
-    badgeLabel: 'v2.61.0',
-    icon: 'fa6-solid:file-signature',
-    title: 'v2.61.0 - CertMate\'s own CAs can sign with ML-DSA, and the readiness report calls a certificate quantum-safe only when its key and its signature both are',
+    badgeLabel: 'v2.62.0',
+    icon: 'fa6-solid:link',
+    title: 'v2.62.0 - the crypto report names each certificate whose chain has a P-256 CA key, which Chrome blocks from 15 March 2027',
     description:
-      'Post-quantum signatures (ML-DSA, FIPS 204) for the two CAs CertMate runs itself, the client certificate CA and the ACME server, for private PKI: mutual TLS between your own services, and devices you control. Publicly trusted certificates do not change: no public CA issues ML-DSA today, and with no key type chosen a certificate still gets certbot\'s default, ECDSA P-256. The client CA can be created with an ML-DSA-44, ML-DSA-65 or ML-DSA-87 root, which signs its certificates and its CRL, and a client certificate can carry an ML-DSA key brought by a CSR; CertMate does not generate ML-DSA keys yet. The ACME server\'s root can be ML-DSA, or ECDSA P-256 or P-384, and it accepts an ML-DSA key in a CSR under any root: measured, certbot 5.8.0 gets such a certificate, lego 5.5.2 cannot read it, and acme.sh 3.1.5 refuses the CSR. The readiness report names ML-DSA, and calls a certificate quantum-safe only when its key and the signature on it both are. Whatever verifies these certificates has to know ML-DSA: OpenSSL 3.5 or later does, browsers do not.',
+      'From 15 March 2027, 00:00 UTC, Chrome 164 and later block a TLS server certificate whose chain to a Chrome Root Store root has a CA certificate (root, intermediate or cross-signed) with an ECDSA P-256 key. The certificate\'s own key does not matter, and private CAs are not affected. The readiness report now names, for each certificate, the CA certificates with a P-256 key among those last seen above it, counts the certificates caught, and counts apart those with no chain seen, which it cannot judge. The inventory keeps the CA certificates above each certificate, from the chain.pem CertMate holds or from the chain a server sent, and the image\'s probe now reads that chain on Python 3.12, where it saw only the certificate before. Measured on 6 December 2026: Google Trust Services WE1 (which Cloudflare\'s Universal SSL uses) and WE2, and ZeroSSL ECC DV SSL CA 2, have P-256 keys; Let\'s Encrypt\'s ECDSA chain is P-384. A nightly fuzzer now checks that a name in an API key\'s scope is issued as a name in that scope.',
     date: 'December 2026',
-    released: '2026-12-05',
+    released: '2026-12-07',
+    beforeUpgrading: [
+      'The API contract is 2.83, from 2.82; no field is removed.',
+    ],
+    href: releaseTag('v2.62.0'),
+  },
+  {
+    badge: 'feature',
+    badgeLabel: 'v2.61.0 - v2.61.1',
+    icon: 'fa6-solid:file-signature',
+    title: 'v2.61.0-2.61.1 - CertMate\'s own CAs can sign with ML-DSA, and the readiness report calls a certificate quantum-safe only when its key and its signature both are',
+    description:
+      'Post-quantum signatures (ML-DSA, FIPS 204) for the two CAs CertMate runs itself, the client certificate CA and the ACME server, for private PKI: mutual TLS between your own services, and devices you control. Publicly trusted certificates do not change: no public CA issues ML-DSA today, and with no key type chosen a certificate still gets certbot\'s default, ECDSA P-256. The client CA can be created with an ML-DSA-44, ML-DSA-65 or ML-DSA-87 root, which signs its certificates and its CRL, and a client certificate can carry an ML-DSA key brought by a CSR; CertMate does not generate ML-DSA keys yet. The ACME server\'s root can be ML-DSA, or ECDSA P-256 or P-384, and it accepts an ML-DSA key in a CSR under any root: measured, certbot 5.8.0 gets such a certificate, lego 5.5.2 cannot read it, and acme.sh 3.1.5 refuses the CSR. The readiness report names ML-DSA, and calls a certificate quantum-safe only when its key and the signature on it both are. Whatever verifies these certificates has to know ML-DSA: OpenSSL 3.5 or later does, browsers do not. v2.61.1 ships filelock 4.3.2 in the image, which fixes the 30 advisories published against 4.2.4, and cross-spawn 7.1.2 in the MCP server\'s lock.',
+    date: 'December 2026',
+    released: '2026-12-06',
     beforeUpgrading: [
       'A CA that exists keeps its key: CERTMATE_CLIENT_CA_KEY_ALGORITHM and CERTMATE_ACME_CA_KEY_ALGORITHM are read when a CA is created, and the ACME server\'s root cannot be replaced yet. A value outside the accepted list stops the instance at start and names the variable.',
-      'The API contract is 2.82, from 2.79.',
+      'The API contract is 2.82, from 2.79, and unchanged in v2.61.1.',
     ],
-    href: releaseTag('v2.61.0'),
+    href: releaseTag('v2.61.1'),
   },
   {
     badge: 'security',
