@@ -95,7 +95,7 @@ const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chr
     (<code>?format=csv</code> for the per-certificate table).
   </p>
   <ul>
-    <li>Each certificate's <code>p256_ca_in_chain</code> names the CA certificates with a P-256 key among those last seen above it. It is <code style="font-variant-ligatures: none">[]</code> when none is P-256, and <code>null</code> when no CA certificate was seen, so a chain nobody read is not reported as clean.</li>
+    <li>Each certificate's <code>p256_ca_in_chain</code> names the CA certificates with a P-256 key among those last seen above it. It is <code>[]</code> when none is P-256, and <code>null</code> when no CA certificate was seen, so a chain nobody read is not reported as clean.</li>
     <li><code>chrome_p256_ca</code> counts the certificates caught, and <code>chrome_p256_ca_unknown</code> those with no chain seen, which the report cannot judge. The page shows them as a card, a column and one line; the CSV has a <code>p256_ca_in_chain</code> column that says the names, <code>none</code> or <code>no chain seen</code>.</li>
     <li>For a certificate CertMate manages, the chain is the <code>chain.pem</code> it holds (or <code>fullchain.pem</code> without the leaf). For a discovered one, it is the chain the server sent when it was probed.</li>
   </ul>
