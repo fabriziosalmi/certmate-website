@@ -3,7 +3,7 @@ import DocLayout from '~/layouts/DocLayout.astro';
 
 // Every statement on this page comes from docs/post-quantum.md in the
 // application (published here as /docs/post-quantum.html) or from the v2.61.0
-// release notes. When that page changes, this one is checked against it.
+// and v2.62.0 release notes. When that page changes, this one is checked against it.
 const path = '/post-quantum';
 const title = 'Post-quantum cryptography';
 const headTitle = 'Post-quantum TLS: ML-KEM key exchange and ML-DSA certificates';
@@ -126,11 +126,19 @@ const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.61.0'
     with the classical part named. A key algorithm the report does not recognise is counted apart,
     never as quantum-safe.
   </p>
+  <p>
+    Since 2.62.0 the same report also applies Chrome's rule on P-256 CA keys: from 15 March 2027,
+    Chrome blocks a certificate whose chain has a CA with an ECDSA P-256 key. That rule is about
+    classical keys and the CAs above a certificate;
+    <a href="/chrome-p256-ca/">Chrome's P-256 CA rule</a> says which CAs it catches and how the
+    report finds your certificates.
+  </p>
 
   <h2 id="read-more">Read more</h2>
   <ul>
     <li><a href="/docs/post-quantum.html">Post-quantum cryptography</a>: each statement with the test or measurement it rests on, and the sources.</li>
     <li><a href="/docs/acme-server.html#post-quantum-certificates">ACME server: post-quantum certificates</a>, with the clients measured.</li>
     <li><a href={release}>CertMate v2.61.0 release notes</a>, which added ML-DSA to both CAs.</li>
+    <li><a href="/chrome-p256-ca/">Chrome's P-256 CA rule</a>: which CAs it catches from 15 March 2027, and how the report finds them.</li>
   </ul>
 </DocLayout>
