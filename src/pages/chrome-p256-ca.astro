@@ -1,0 +1,126 @@
+---
+import DocLayout from '~/layouts/DocLayout.astro';
+
+// Every statement on this page comes from the "Chrome's P-256 CA rule" section
+// of docs/post-quantum.md in the application (published here as
+// /docs/post-quantum.html), from the v2.62.0 release notes, or from the Chrome
+// sources that section cites. The table is the one measured there on
+// 6 December 2026. When that section changes, this page is checked against it.
+const path = '/chrome-p256-ca';
+const title = "Chrome's P-256 CA rule";
+const headTitle = 'Chrome blocks P-256 CA keys from 15 March 2027';
+const description =
+  'From 15 March 2027 Chrome 164 blocks a certificate whose chain has a CA with an ECDSA P-256 key. Which CAs are caught, and how CertMate finds your certificates.';
+const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.62.0';
+const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chrome/';
+---
+
+<DocLayout lang="en" path={path} title={title} headTitle={headTitle} description={description} product>
+  <h1>Chrome blocks P-256 CA keys from 15 March 2027</h1>
+  <p class="lead">
+    From <strong>15 March 2027, 00:00 UTC</strong>, Chrome 164 and later block a TLS server
+    certificate whose chain to a root in the Chrome Root Store has a CA certificate with an ECDSA
+    P-256 key. The rule is about the CAs above your certificate, not about your certificate's own
+    key, so the certificates it catches cannot be found by looking at their keys.
+  </p>
+
+  <h2 id="the-rule">What the rule says</h2>
+  <ul>
+    <li>It applies to every CA certificate in the chain: the root, an intermediate (subordinate CA) or a cross-certificate, with an ECDSA P-256 (<code>secp256r1</code>) key.</li>
+    <li>It applies to every such certificate, whenever it was issued. A certificate valid until after the cutoff is blocked from the cutoff on.</li>
+    <li>The certificate's own key does not count: a P-256 leaf under P-384 or RSA CAs stays trusted. ECDSA P-256 is the key certbot gives a certificate by default, and that is not what the rule is about.</li>
+    <li>A private CA, whose root is not in the Chrome Root Store, is not affected. That includes the two CAs CertMate runs itself, the ACME server and the client certificate CA.</li>
+  </ul>
+
+  <h2 id="which-cas">Which CAs are caught</h2>
+  <p>
+    Measured on 6 December 2026 by reading the chains servers sent, with OpenSSL 3 and the
+    <code>cryptography</code> package:
+  </p>
+  <div class="not-prose my-8 overflow-x-auto">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">Issuing CA</th>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">Its key</th>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">Above it</th>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">Caught</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Google Trust Services WE1 (used by Cloudflare Universal SSL)</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-256</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">GTS Root R4, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Yes</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Google Trust Services WE2</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-256</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">GTS Root R4, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Yes</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">ZeroSSL ECC DV SSL CA 2</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-256</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Sectigo Public Server Authentication Root E46, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Yes</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Let's Encrypt YE2</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Root YE and ISRG Root X2, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">No</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Amazon RSA 2048 M04</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">RSA 2048</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Amazon Root CA 1, RSA 2048</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">No</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A certificate from a CA in the first three rows is caught, and renewing it gets the same chain.
+    The other CAs CertMate supports were not measured. Chains change, so read the chain each of
+    your certificates actually has rather than this table.
+  </p>
+
+  <h2 id="find-yours">How CertMate finds the certificates it affects</h2>
+  <p>
+    Since CertMate 2.62.0 (API contract 2.83), the cryptographic readiness report applies the rule
+    to every certificate CertMate manages or has discovered. On the <strong>Inventory</strong>
+    page, <strong>Report</strong> opens it; the API is <code>GET /api/inventory/crypto-report</code>
+    (<code>?format=csv</code> for the per-certificate table).
+  </p>
+  <ul>
+    <li>Each certificate's <code>p256_ca_in_chain</code> names the CA certificates with a P-256 key among those last seen above it. It is <code style="font-variant-ligatures: none">[]</code> when none is P-256, and <code>null</code> when no CA certificate was seen, so a chain nobody read is not reported as clean.</li>
+    <li><code>chrome_p256_ca</code> counts the certificates caught, and <code>chrome_p256_ca_unknown</code> those with no chain seen, which the report cannot judge. The page shows them as a card, a column and one line; the CSV has a <code>p256_ca_in_chain</code> column that says the names, <code>none</code> or <code>no chain seen</code>.</li>
+    <li>For a certificate CertMate manages, the chain is the <code>chain.pem</code> it holds (or <code>fullchain.pem</code> without the leaf). For a discovered one, it is the chain the server sent when it was probed.</li>
+  </ul>
+  <p>
+    Two limits. A root the server does not send is not read, so a P-256 root that only the browser
+    adds is not seen. And a certificate served under different chains keeps the last one seen.
+  </p>
+
+  <h2 id="what-to-do">What to do about a certificate it names</h2>
+  <p>
+    The fix is on the CA side, and a renewal from the same CA does not change it. What changes the
+    result is which chain issues the certificate: ask your CA for a chain whose CA certificates
+    have no P-256 key, or move the names to a CA whose chain has none, before 15 March 2027. In
+    CertMate the CA is chosen for each certificate when it is created; the
+    <a href="/docs/ca-providers.html">CA providers page</a> lists the ones it supports and how to
+    choose. Once the certificate is issued from the new chain, CertMate records that chain, and the
+    report stops naming the certificate.
+  </p>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li>Chrome Security Team, <a href={blog}>Keeping HTTPS connections safe in Chrome</a>, 3 December 2026.</li>
+    <li>Chrome Root Program, "Chrome will soon block certificate chains that include P-256 CA keys", announcement to the CCADB Public list: the 00:00:00 UTC cutoff, Chrome 164, roots, subordinate CAs and cross-certificates, subscriber keys not affected.</li>
+    <li><a href="/docs/post-quantum.html#chromes-p-256-ca-rule">CertMate documentation: Chrome's P-256 CA rule</a>, with the measurement and what the report shows.</li>
+    <li><a href={release}>CertMate v2.62.0 release notes</a>, which added the rule to the report.</li>
+    <li><a href="/post-quantum/">Post-quantum cryptography in CertMate</a>: the rule is about classical keys, and the readiness report that applies it is the same one.</li>
+  </ul>
+</DocLayout>

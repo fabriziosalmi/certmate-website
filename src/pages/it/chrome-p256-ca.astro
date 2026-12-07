@@ -1,0 +1,125 @@
+---
+import DocLayout from '~/layouts/DocLayout.astro';
+
+// The Italian version of src/pages/chrome-p256-ca.astro. Every statement comes
+// from the "Chrome's P-256 CA rule" section of docs/post-quantum.md in the
+// application, from the v2.62.0 release notes, or from the Chrome sources that
+// section cites; when the English page changes, this one changes with it.
+const path = '/chrome-p256-ca';
+const title = 'La regola di Chrome sulle CA P-256';
+const headTitle = 'Chrome blocca le CA con chiave P-256 dal 15 marzo 2027';
+const description =
+  'Dal 15 marzo 2027 Chrome 164 blocca un certificato la cui catena ha una CA con chiave ECDSA P-256. Quali CA sono colpite e come CertMate trova i certificati.';
+const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.62.0';
+const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chrome/';
+---
+
+<DocLayout lang="it" path={path} title={title} headTitle={headTitle} description={description} product>
+  <h1>Chrome blocca le chiavi P-256 delle CA dal 15 marzo 2027</h1>
+  <p class="lead">
+    Dal <strong>15 marzo 2027, 00:00 UTC</strong>, Chrome 164 e successivi bloccano un certificato
+    TLS di un server la cui catena verso una root del Chrome Root Store contiene un certificato di
+    CA con chiave ECDSA P-256. La regola riguarda le CA sopra il tuo certificato, non la chiave del
+    certificato stesso: per questo i certificati colpiti non si trovano guardando le loro chiavi.
+  </p>
+
+  <h2 id="the-rule">Cosa dice la regola</h2>
+  <ul>
+    <li>Vale per ogni certificato di CA nella catena: la root, un'intermedia (CA subordinata) o un cross-certificate, con chiave ECDSA P-256 (<code>secp256r1</code>).</li>
+    <li>Vale per ogni certificato di questo tipo, qualunque sia la data di emissione. Un certificato valido oltre la scadenza della regola è bloccato da quel momento in poi.</li>
+    <li>La chiave del certificato non conta: una foglia P-256 sotto CA P-384 o RSA resta valida. ECDSA P-256 è la chiave che certbot dà a un certificato per default, e la regola non riguarda quella.</li>
+    <li>Una CA privata, la cui root non è nel Chrome Root Store, non è coinvolta. Questo vale anche per le due CA che CertMate gestisce da sé, il server ACME e la CA dei certificati client.</li>
+  </ul>
+
+  <h2 id="which-cas">Quali CA sono colpite</h2>
+  <p>
+    Misurato il 6 dicembre 2026 leggendo le catene inviate dai server, con OpenSSL 3 e il pacchetto
+    <code>cryptography</code>:
+  </p>
+  <div class="not-prose my-8 overflow-x-auto">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">CA emittente</th>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">La sua chiave</th>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">Sopra di lei</th>
+          <th class="border-b border-gray-300 px-3 py-2 text-left font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200">Colpita</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Google Trust Services WE1 (usata da Cloudflare Universal SSL)</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-256</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">GTS Root R4, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Sì</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Google Trust Services WE2</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-256</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">GTS Root R4, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Sì</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">ZeroSSL ECC DV SSL CA 2</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-256</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Sectigo Public Server Authentication Root E46, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Sì</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Let's Encrypt YE2</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Root YE e ISRG Root X2, P-384</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">No</td>
+        </tr>
+        <tr class="align-top">
+          <td class="border-b border-gray-100 px-3 py-2 font-medium text-gray-700 dark:border-gray-800 dark:text-gray-300">Amazon RSA 2048 M04</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">RSA 2048</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">Amazon Root CA 1, RSA 2048</td>
+          <td class="border-b border-gray-100 px-3 py-2 text-gray-600 dark:border-gray-800 dark:text-gray-400">No</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Un certificato emesso da una CA delle prime tre righe è colpito, e rinnovarlo dà la stessa
+    catena. Le altre CA supportate da CertMate non sono state misurate. Le catene cambiano: conta
+    la catena che ha davvero ciascuno dei tuoi certificati, non questa tabella.
+  </p>
+
+  <h2 id="find-yours">Come CertMate trova i certificati coinvolti</h2>
+  <p>
+    Da CertMate 2.62.0 (contratto API 2.83), il report di prontezza crittografica applica la regola
+    a ogni certificato che CertMate gestisce o ha scoperto. Nella pagina <strong>Inventory</strong>,
+    <strong>Report</strong> lo apre; l'API è <code>GET /api/inventory/crypto-report</code>
+    (<code>?format=csv</code> per la tabella per certificato).
+  </p>
+  <ul>
+    <li>Il campo <code>p256_ca_in_chain</code> di ogni certificato nomina i certificati di CA con chiave P-256 tra quelli visti per ultimi sopra di lui. Vale <code style="font-variant-ligatures: none">[]</code> quando nessuno è P-256, e <code>null</code> quando non è stato visto nessun certificato di CA: una catena che nessuno ha letto non viene data per pulita.</li>
+    <li><code>chrome_p256_ca</code> conta i certificati colpiti, e <code>chrome_p256_ca_unknown</code> quelli senza catena vista, che il report non può giudicare. La pagina li mostra con una card, una colonna e una riga; il CSV ha una colonna <code>p256_ca_in_chain</code> che riporta i nomi, <code>none</code> o <code>no chain seen</code>.</li>
+    <li>Per un certificato che CertMate gestisce, la catena è il <code>chain.pem</code> che conserva (o il <code>fullchain.pem</code> senza la foglia). Per uno scoperto, è la catena inviata dal server quando è stato sondato.</li>
+  </ul>
+  <p>
+    Due limiti. Una root che il server non invia non viene letta, quindi una root P-256 aggiunta
+    solo dal browser non si vede. E un certificato servito con catene diverse tiene l'ultima vista.
+  </p>
+
+  <h2 id="what-to-do">Cosa fare con un certificato segnalato</h2>
+  <p>
+    La correzione sta dal lato della CA, e un rinnovo dalla stessa CA non la cambia. Quello che
+    cambia il risultato è quale catena emette il certificato: chiedi alla tua CA una catena i cui
+    certificati di CA non abbiano chiavi P-256, oppure sposta i nomi su una CA la cui catena non ne
+    abbia, prima del 15 marzo 2027. In CertMate la CA si sceglie per ogni certificato quando lo si
+    crea; la <a href="/docs/ca-providers.html">pagina dei CA provider</a> (in inglese) elenca quelle
+    supportate e come sceglierle. Quando il certificato è emesso dalla nuova catena, CertMate
+    registra quella catena e il report smette di segnalarlo.
+  </p>
+
+  <h2 id="sources">Fonti</h2>
+  <ul>
+    <li>Chrome Security Team, <a href={blog}>Keeping HTTPS connections safe in Chrome</a> (in inglese), 3 dicembre 2026.</li>
+    <li>Chrome Root Program, "Chrome will soon block certificate chains that include P-256 CA keys", annuncio sulla lista CCADB Public: la scadenza alle 00:00:00 UTC, Chrome 164, root, CA subordinate e cross-certificate, chiavi dei certificati finali non coinvolte.</li>
+    <li><a href="/docs/post-quantum.html#chromes-p-256-ca-rule">Documentazione di CertMate: Chrome's P-256 CA rule</a> (in inglese), con la misura e cosa mostra il report.</li>
+    <li><a href={release}>Le note della release v2.62.0 di CertMate</a>, che ha aggiunto la regola al report.</li>
+    <li><a href="/it/post-quantum/">Crittografia post-quantum in CertMate</a>: la regola riguarda chiavi classiche, e il report di prontezza che la applica è lo stesso.</li>
+  </ul>
+</DocLayout>
