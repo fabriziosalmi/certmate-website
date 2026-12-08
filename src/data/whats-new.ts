@@ -40,17 +40,18 @@ export interface UpdateCard {
 export const updates: UpdateCard[] = [
   {
     badge: 'feature',
-    badgeLabel: 'v2.62.0',
+    badgeLabel: 'v2.62.0 - v2.63.0',
     icon: 'fa6-solid:link',
-    title: 'v2.62.0 - the crypto report names each certificate whose chain has a P-256 CA key, which Chrome blocks from 15 March 2027',
+    title: 'v2.62.0-2.63.0 - the crypto report names each certificate whose chain has a P-256 CA key, which Chrome blocks from 15 March 2027, and leaves private CAs out',
     description:
-      'From 15 March 2027, 00:00 UTC, Chrome 164 and later block a TLS server certificate whose chain to a Chrome Root Store root has a CA certificate (root, intermediate or cross-signed) with an ECDSA P-256 key. The certificate\'s own key does not matter, and private CAs are not affected. The readiness report now names, for each certificate, the CA certificates with a P-256 key among those last seen above it, counts the certificates caught, and counts apart those with no chain seen, which it cannot judge. The inventory keeps the CA certificates above each certificate, from the chain.pem CertMate holds or from the chain a server sent, and the image\'s probe now reads that chain on Python 3.12, where it saw only the certificate before. Measured on 6 December 2026: Google Trust Services WE1 (which Cloudflare\'s Universal SSL uses) and WE2, and ZeroSSL ECC DV SSL CA 2, have P-256 keys; Let\'s Encrypt\'s ECDSA chain is P-384. A nightly fuzzer now checks that a name in an API key\'s scope is issued as a name in that scope.',
+      'From 15 March 2027, 00:00 UTC, Chrome 164 and later block a TLS server certificate whose chain to a Chrome Root Store root has a CA certificate (root, intermediate or cross-signed) with an ECDSA P-256 key. The certificate\'s own key does not matter, and private CAs are not affected. The readiness report now names, for each certificate, the CA certificates with a P-256 key among those last seen above it, counts the certificates caught, and counts apart those with no chain seen, which it cannot judge. The inventory keeps the CA certificates above each certificate, from the chain.pem CertMate holds or from the chain a server sent, and the image\'s probe now reads that chain on Python 3.12, where it saw only the certificate before. Measured on 6 December 2026: Google Trust Services WE1 (which Cloudflare\'s Universal SSL uses) and WE2, and ZeroSSL ECC DV SSL CA 2, have P-256 keys; Let\'s Encrypt\'s ECDSA chain is P-384. A nightly fuzzer now checks that a name in an API key\'s scope is issued as a name in that scope. v2.63.0 leaves out what the rule leaves out: in a chain where no CA certificate is a root of Mozilla\'s root store or signed by one, checked by signature and not by name, the P-256 CA certificates are still named, with "private CA, not affected", and counted apart. Measured on CertMate\'s end-to-end bench, whose private step-ca root and intermediate are P-256, v2.62.0 counted 22 of 22 certificates as caught, all from that private CA. The printable report, its CSV and its JSON now leave out superseded certificates, as Inventory does, and a certificate with no CN is named by its first DNS name.',
     date: 'December 2026',
     released: '2026-12-07',
     beforeUpgrading: [
-      'The API contract is 2.83, from 2.82; no field is removed.',
+      'The API contract is 2.84, from 2.82 (2.83 in v2.62.0); no field is removed.',
+      'A chain recorded by v2.62.0 is counted as before until CertMate reads it again: at startup for the certificates it holds, on the next discovery sweep for probed ones.',
     ],
-    href: releaseTag('v2.62.0'),
+    href: releaseTag('v2.63.0'),
   },
   {
     badge: 'feature',

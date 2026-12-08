@@ -3,7 +3,7 @@ import DocLayout from '~/layouts/DocLayout.astro';
 
 // Every statement on this page comes from the "Chrome's P-256 CA rule" section
 // of docs/post-quantum.md in the application (published here as
-// /docs/post-quantum.html), from the v2.62.0 release notes, or from the Chrome
+// /docs/post-quantum.html), from the v2.62.0 and v2.63.0 release notes, or from the Chrome
 // sources that section cites. The table is the one measured there on
 // 6 December 2026. When that section changes, this page is checked against it.
 const path = '/chrome-p256-ca';
@@ -12,6 +12,7 @@ const headTitle = 'Chrome blocks P-256 CA keys from 15 March 2027';
 const description =
   'From 15 March 2027 Chrome 164 blocks a certificate whose chain has a CA with an ECDSA P-256 key. Which CAs are caught, and how CertMate finds your certificates.';
 const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.62.0';
+const release263 = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.63.0';
 const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chrome/';
 ---
 
@@ -97,6 +98,8 @@ const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chr
   <ul>
     <li>Each certificate's <code>p256_ca_in_chain</code> names the CA certificates with a P-256 key among those last seen above it. It is <code>[]</code> when none is P-256, and <code>null</code> when no CA certificate was seen, so a chain nobody read is not reported as clean.</li>
     <li><code>chrome_p256_ca</code> counts the certificates caught, and <code>chrome_p256_ca_unknown</code> those with no chain seen, which the report cannot judge. The page shows them as a card, a column and one line; the CSV has a <code>p256_ca_in_chain</code> column that says the names, <code>none</code> or <code>no chain seen</code>.</li>
+    <li>Since 2.63.0 (API contract 2.84), a private CA is left out, as the rule leaves it out. Each CA certificate in the chain is checked against Mozilla's root store, which CertMate ships and which holds nearly the same roots as the Chrome Root Store, not exactly the same ones: whether it is one of those roots or is signed by one, by its signature, not by its name. The P-256 CA certificates of a chain with none of them are still named, with "private CA, not affected", and counted apart in <code>chrome_p256_ca_private</code>. A chain recorded before 2.63.0 is counted as caught until it is seen again: at startup and on every issuance or renewal for the certificates CertMate holds, on every discovery sweep for probed ones.</li>
+    <li>Since 2.63.0 the report page, its CSV and its JSON leave out superseded certificates, as Inventory does by default; <code>?include_superseded=true</code> on the page keeps them.</li>
     <li>For a certificate CertMate manages, the chain is the <code>chain.pem</code> it holds (or <code>fullchain.pem</code> without the leaf). For a discovered one, it is the chain the server sent when it was probed.</li>
   </ul>
   <p>
@@ -121,6 +124,7 @@ const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chr
     <li>Chrome Root Program, "Chrome will soon block certificate chains that include P-256 CA keys", announcement to the CCADB Public list: the 00:00:00 UTC cutoff, Chrome 164, roots, subordinate CAs and cross-certificates, subscriber keys not affected.</li>
     <li><a href="/docs/post-quantum.html#chromes-p-256-ca-rule">CertMate documentation: Chrome's P-256 CA rule</a>, with the measurement and what the report shows.</li>
     <li><a href={release}>CertMate v2.62.0 release notes</a>, which added the rule to the report.</li>
+    <li><a href={release263}>CertMate v2.63.0 release notes</a>, which leave private CAs and superseded certificates out of the count.</li>
     <li><a href="/post-quantum/">Post-quantum cryptography in CertMate</a>: the rule is about classical keys, and the readiness report that applies it is the same one.</li>
   </ul>
 </DocLayout>
