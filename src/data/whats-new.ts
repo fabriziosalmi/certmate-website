@@ -40,6 +40,17 @@ export interface UpdateCard {
 export const updates: UpdateCard[] = [
   {
     badge: 'feature',
+    badgeLabel: 'v2.64.0',
+    icon: 'fa6-solid:tag',
+    title: 'v2.64.0 - the API answers 400 for a body it cannot read or a key it does not read, where it answered 500 or saved it unread, and a settings save no longer holds every request while its backup is built',
+    description:
+      'A minor release. The API contract moves from 2.84 to 2.97; no field is removed. Some requests that were answered 200 or 500 are now answered 400, and nothing is saved for them: they are listed first, under "What changes for API clients". Seven of the fixes close #1577, places where the server accepted what it then ignored or misread.',
+    date: 'December 2026',
+    released: '2026-12-09',
+    href: releaseTag('v2.64.0'),
+  },
+  {
+    badge: 'feature',
     badgeLabel: 'v2.62.0 - v2.63.0',
     icon: 'fa6-solid:link',
     title: 'v2.62.0-2.63.0 - the crypto report names each certificate whose chain has a P-256 CA key, which Chrome blocks from 15 March 2027, and leaves private CAs out',
