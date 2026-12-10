@@ -56,8 +56,9 @@ const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.61.0'
     decifrarla domani con un computer quantistico. L'immagine Docker contiene OpenSSL 3.5, che
     offre di default il gruppo ibrido <code>X25519MLKEM768</code> (RFC 10024). Una connessione che
     CertMate apre con il modulo <code>ssl</code> di Python e un contesto di default lo offre, e lo
-    stesso vale per le richieste di certbot alla CA. Ogni build dell'immagine verifica che il gruppo
-    sia offerto.
+    stesso vale per le richieste di certbot alla CA. La CI verifica che il gruppo sia offerto nelle
+    immagini che costruisce per ogni pull request e ogni push su <code>main</code>; il workflow che
+    pubblica le immagini non esegue questa verifica.
   </p>
   <p>
     Il gruppo lo sceglie il server. Misurato dall'immagine 2.60.1 il 7 novembre e il 4 dicembre
@@ -110,8 +111,8 @@ const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.61.0'
     ML-DSA e invia una CSR riceve un certificato client: sotto una CA ML-DSA, entrambe le firme lato
     client sono ML-DSA, quella della CA sul certificato e quella del dispositivo nell'handshake.
     CertMate non genera ancora chiavi ML-DSA da sé, perché il formato PKCS#12 del download
-    <code>.pfx</code> non le accetta nella libreria che usa. Ogni build dell'immagine esegue due
-    handshake mTLS contro una CA ML-DSA.
+    <code>.pfx</code> non le accetta nella libreria che usa. La CI esegue due handshake mTLS contro
+    una CA ML-DSA nelle immagini che costruisce.
   </p>
   <p>
     Chi verifica questi certificati deve conoscere ML-DSA: OpenSSL 3.5 o successivo lo conosce, i
