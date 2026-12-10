@@ -77,8 +77,9 @@ const release = 'https://github.com/fabriziosalmi/certmate/releases/tag/v2.61.0'
   </p>
   <h3>Publicly trusted certificates stay classical</h3>
   <p>
-    CertMate issues them with certbot, which offers RSA and ECDSA keys; with no key type chosen, a
-    certificate gets ECDSA P-256. The CA/Browser Forum Baseline Requirements (version 2.3.2) permit
+    CertMate issues them with certbot, which offers RSA and ECDSA keys; a certificate for which no
+    key type is chosen gets the Default Certificate Key in Settings, RSA 2048 unless it was changed.
+    The CA/Browser Forum Baseline Requirements (version 2.3.2) permit
     only RSA and ECDSA keys in publicly trusted TLS certificates. Chrome's draft quantum-resistant
     root program admits Merkle Tree Certificates only, and Let's Encrypt aims to make them
     generally available in early February 2027, without a committed timeline. CertMate will offer

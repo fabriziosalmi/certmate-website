@@ -28,7 +28,7 @@ const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chr
   <ul>
     <li>Vale per ogni certificato di CA nella catena: la root, un'intermedia (CA subordinata) o un cross-certificate, con chiave ECDSA P-256 (<code>secp256r1</code>).</li>
     <li>Vale per ogni certificato di questo tipo, qualunque sia la data di emissione. Un certificato valido oltre la scadenza della regola è bloccato da quel momento in poi.</li>
-    <li>La chiave del certificato non conta: una foglia P-256 sotto CA P-384 o RSA resta valida. ECDSA P-256 è la chiave che certbot dà a un certificato per default, e la regola non riguarda quella.</li>
+    <li>La chiave del certificato non conta: una foglia P-256 sotto CA P-384 o RSA resta valida.</li>
     <li>Una CA privata, la cui root non è nel Chrome Root Store, non è coinvolta. Questo vale anche per le due CA che CertMate gestisce da sé, il server ACME e la CA dei certificati client.</li>
   </ul>
 
