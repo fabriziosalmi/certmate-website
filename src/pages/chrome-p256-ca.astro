@@ -29,7 +29,7 @@ const blog = 'https://blog.google/security/keeping-https-connections-safe-in-chr
   <ul>
     <li>It applies to every CA certificate in the chain: the root, an intermediate (subordinate CA) or a cross-certificate, with an ECDSA P-256 (<code>secp256r1</code>) key.</li>
     <li>It applies to every such certificate, whenever it was issued. A certificate valid until after the cutoff is blocked from the cutoff on.</li>
-    <li>The certificate's own key does not count: a P-256 leaf under P-384 or RSA CAs stays trusted. ECDSA P-256 is the key certbot gives a certificate by default, and that is not what the rule is about.</li>
+    <li>The certificate's own key does not count: a P-256 leaf under P-384 or RSA CAs stays trusted.</li>
     <li>A private CA, whose root is not in the Chrome Root Store, is not affected. That includes the two CAs CertMate runs itself, the ACME server and the client certificate CA.</li>
   </ul>
 
