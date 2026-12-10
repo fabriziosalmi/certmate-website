@@ -224,15 +224,24 @@ const disclosureRows = [
               Candid about dependency risk
             </h3>
             <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
-              We do not claim &ldquo;no known CVEs&rdquo;. The pinned ACME stack carries an
-              open advisory (GHSA-537c-gmf6-5ccf) in a <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">cryptography</code>
-              wheel, and every version that fixes it requires a pyOpenSSL that breaks the
-              pinned <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">acme</code>/<code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">certbot</code>
-              at import. Rather than hide it, SECURITY.md documents the full constraint
-              chain and a reachability analysis: the vulnerable routine
-              (<code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">PKCS7_verify()</code>) is present in the statically linked
-              library but unreachable from any CertMate code path. The alert stays open
-              by choice until the certbot 5.x migration lands, tracked in public.
+              We do not claim &ldquo;no known CVEs&rdquo;. SECURITY.md records each advisory CertMate has
+              carried and what of it was reachable. Until the certbot 5.8 stack, CertMate pinned
+              <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">cryptography</code> 46.0.7 with four open advisories,
+              because every version that fixed them needed a pyOpenSSL that broke the pinned
+              <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">acme</code>/<code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">certbot</code>
+              at import. The certbot 5.8 stack cleared them
+              {/* slopless-disable-next-line VBC-944 -- GITHUB is a build-time constant in src/data/site.ts */}
+              (<a href={`${GITHUB}/issues/103`} class="text-primary hover:underline" target="_blank" rel="noopener noreferrer">#103</a>). Measured on 10 December 2026,
+              OSV and GitHub&rsquo;s advisory database list no advisory against the
+              <code class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs dark:bg-gray-800">cryptography</code> CertMate pins, 51.0.1, and each
+              advisory in pyca&rsquo;s own repository names a patched version below it. Two checks keep
+              the list complete: each week, one compares it with the repository&rsquo;s Dependabot
+              alerts; on each pull request, the other compares it with the packages installed in the
+              image, through OSV. Neither reads an advisory that a project publishes only in its own
+              repository: in December 2026 three such advisories, one in SQLAlchemy and two in Authlib,
+              were found by reading their changelogs. Reading them is tracked in public
+              {/* slopless-disable-next-line VBC-944 -- GITHUB is a build-time constant in src/data/site.ts */}
+              (<a href={`${GITHUB}/issues/1668`} class="text-primary hover:underline" target="_blank" rel="noopener noreferrer">#1668</a>).
             </p>
             <p class="mt-4">
               {/* slopless-disable-next-line VBC-944 -- GITHUB is a build-time constant in src/data/site.ts */}
