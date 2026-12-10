@@ -39,6 +39,17 @@ export interface UpdateCard {
 
 export const updates: UpdateCard[] = [
   {
+    badge: 'fix',
+    badgeLabel: 'v2.64.1',
+    icon: 'fa6-solid:tag',
+    title: 'v2.64.1 - the image installs SQLAlchemy 2.1.10, Authlib 1.9.11 and cryptography 51.0.1 with OpenSSL 4.1.1, and the pages run Alpine 3.17.6, for the security fixes in each',
+    description:
+      'A maintenance release: dependencies that carry security fixes, and what cryptography 51 needs from CertMate. CertMate does not use the code the SQLAlchemy and Authlib advisories name; the OpenSSL CVEs and the Alpine fixes were not assessed against CertMate. The API contract stays at 2.97.',
+    date: 'December 2026',
+    released: '2026-12-10',
+    href: releaseTag('v2.64.1'),
+  },
+  {
     badge: 'feature',
     badgeLabel: 'v2.62.0 - v2.63.0',
     icon: 'fa6-solid:link',
