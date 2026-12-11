@@ -40,21 +40,21 @@ export interface UpdateCard {
 export const updates: UpdateCard[] = [
   {
     badge: 'feature',
-    badgeLabel: 'v2.64.0 - v2.64.1',
+    badgeLabel: 'v2.64.0 - v2.64.2',
     icon: 'fa6-solid:shield-halved',
-    title: 'v2.64.0-2.64.1 - the API answers 400 for a body it cannot read or a key it does not read, a settings save no longer holds every request, and the image moves to cryptography 51 with OpenSSL 4.1.1',
+    title: 'v2.64.0-2.64.2 - the API answers 400 for a body it cannot read or a key it does not read, a settings save no longer holds every request, and the image moves to cryptography 51 with OpenSSL 4.1.1 and to certbot 5.10.0',
     description:
-      'Some API requests that were answered 200 or 500 are now answered 400, and nothing is saved for them. On every path of the DNS account create and update, a field that holds an object or a list is refused and set_as_default must be a JSON boolean, and the create refuses, and names, a key it does not read. The deploy configuration refuses a key outside enabled, global_hooks, domain_hooks and targets. On the hook test, auto-renew, the DNS account writes and the deploy configuration, a body that is not a JSON object is a 400 INVALID_REQUEST, where several answered 500. A manual renewal that replaced nothing is audited as skipped, not as a successful renewal. A settings save no longer holds every request while its backup is built: on an instance with a 754 MB audit chain, POST /api/keys took 59 to 70 s. A renewal threshold of 45 days works for a Let\'s Encrypt certificate, Scan asks the registry again for a registration checked more than an hour ago, a certificate whose key CertMate cannot read is described as Unknown, and the weekly digest counts the certificates created and renewed. The certificate list shows each certificate\'s key as the crypto report classifies it. v2.64.1 moves the image to SQLAlchemy 2.1.10, Authlib 1.9.11 and cryptography 51.0.1, whose wheels carry OpenSSL 4.1.1, and the pages to Alpine 3.17.6, for their security fixes; CertMate does not use the code the SQLAlchemy and Authlib advisories name.',
+      'Some API requests that were answered 200 or 500 are now answered 400, and nothing is saved for them. On every path of the DNS account create and update, a field that holds an object or a list is refused and set_as_default must be a JSON boolean, and the create refuses, and names, a key it does not read. The deploy configuration refuses a key outside enabled, global_hooks, domain_hooks and targets. On the hook test, auto-renew, the DNS account writes and the deploy configuration, a body that is not a JSON object is a 400 INVALID_REQUEST, where several answered 500. A manual renewal that replaced nothing is audited as skipped, not as a successful renewal. A settings save no longer holds every request while its backup is built: on an instance with a 754 MB audit chain, POST /api/keys took 59 to 70 s. A renewal threshold of 45 days works for a Let\'s Encrypt certificate, Scan asks the registry again for a registration checked more than an hour ago, a certificate whose key CertMate cannot read is described as Unknown, and the weekly digest counts the certificates created and renewed. The certificate list shows each certificate\'s key as the crypto report classifies it. v2.64.1 moves the image to SQLAlchemy 2.1.10, Authlib 1.9.11 and cryptography 51.0.1, whose wheels carry OpenSSL 4.1.1, and the pages to Alpine 3.17.6, for their security fixes; CertMate does not use the code the SQLAlchemy and Authlib advisories name. v2.64.2 moves the image to certbot, acme and the official DNS plugins 5.10.0, and to pydantic 2.14.4, soupsieve 4.1.4 and filelock 4.3.3, past eleven advisories that their projects published only in their own GitHub repositories. The image\'s security scan now reads those repositories too, and SECURITY.md names the four advisories still open in the image and why CertMate does not reach them.',
     date: 'December 2026',
-    released: '2026-12-10',
+    released: '2026-12-11',
     beforeUpgrading: [
-      'The API contract is 2.97, from 2.84, and unchanged in v2.64.1; no field is removed.',
+      'The API contract is 2.97, from 2.84, and unchanged in v2.64.1 and v2.64.2; no field is removed.',
       'A DNS account update sent as {"config": {...}}, as the documentation used to show, is refused: it stored the new token where issuance does not read it. Send the fields at the top level of the body.',
       'A deploy configuration wrapped in {"deploy_hooks": {...}} is refused: it was saved one level too deep, where its hooks never ran.',
       'POST /api/settings refuses "45", 45.5 and true for renewal_threshold_days.',
       'cryptography 51 refuses a certificate or a CSR whose subjectAltName names nothing, which RFC 5280 forbids: an import refuses such a certificate with a 400, and the inventory skips one already held.',
     ],
-    href: releaseTag('v2.64.1'),
+    href: releaseTag('v2.64.2'),
   },
   {
     badge: 'feature',
