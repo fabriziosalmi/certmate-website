@@ -39,6 +39,17 @@ export interface UpdateCard {
 
 export const updates: UpdateCard[] = [
   {
+    badge: 'fix',
+    badgeLabel: 'v2.64.2',
+    icon: 'fa6-solid:tag',
+    title: 'v2.64.2 - the image installs certbot 5.10.0, pydantic 2.14.4, soupsieve 4.1.4 and filelock 4.3.3, past eleven advisories published only in their projects\' own repositories, and its security scan now reads those repositories',
+    description:
+      'A maintenance release: dependencies that carry security fixes, and an image scan that sees the kind of advisory that made them necessary. No code in modules/ changed, and the API contract stays at 2.97.',
+    date: 'December 2026',
+    released: '2026-12-11',
+    href: releaseTag('v2.64.2'),
+  },
+  {
     badge: 'feature',
     badgeLabel: 'v2.64.0 - v2.64.1',
     icon: 'fa6-solid:shield-halved',
