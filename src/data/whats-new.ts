@@ -39,6 +39,17 @@ export interface UpdateCard {
 
 export const updates: UpdateCard[] = [
   {
+    badge: 'fix',
+    badgeLabel: 'v2.64.3',
+    icon: 'fa6-solid:tag',
+    title: 'v2.64.3 - the ACME server reads every client key as a public key only, and the image installs josepy 2.4.0, urllib3 2.8.1 and filelock 4.4.2',
+    description:
+      'A security release. It fixes GHSA-52qw-4r2h-94qg (high) in the built-in ACME server, which is off by default, and moves three dependencies past advisories published in their own repositories. The API contract stays at 2.97.',
+    date: 'December 2026',
+    released: '2026-12-24',
+    href: releaseTag('v2.64.3'),
+  },
+  {
     badge: 'feature',
     badgeLabel: 'v2.64.0 - v2.64.2',
     icon: 'fa6-solid:shield-halved',
