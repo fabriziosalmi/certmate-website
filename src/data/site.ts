@@ -17,7 +17,7 @@
  */
 
 /** Latest published CertMate release. Bump on every release. */
-export const VERSION = '2.64.2';
+export const VERSION = '2.64.3';
 
 /** Provider cards rendered in DnsProviders.astro (keep in sync with that grid). */
 export const PROVIDER_COUNT = 29;
